@@ -295,10 +295,10 @@
 	<header class="header">
 		<div class="container">
 			<a class="header__logo logo" href="index.html">
-				<img class="logo__image" src="assets/images/logo.svg" width="95" height="75" alt="Логотип tirtInka">
+				<img class="logo__image" src="assets/images/logo/logo.svg" width="95" height="75" alt="Логотип tirtInka">
 			</a>
 
-			<nav class="header__nav nav hidden-mobile">
+			<nav class="header__nav nav hidden-tablet">
 				<ul class="nav__list">
 					<li>
 						<a href="index.html">Домой</a>
@@ -318,7 +318,7 @@
 				</ul>
 			</nav>
 
-			<div class="mobile-menu visible-mobile">
+			<div class="mobile-menu visible-tablet">
 				<input id="menu-switch" type="checkbox">
 				<label class="mobile-menu__burger" for="menu-switch">
 					<svg class="mobile-menu__burger-open" width="36" height="36">
@@ -332,9 +332,9 @@
 					</svg>
 				</label>
 
-				<div class="mobile-menu__wrapper">
+				<div class="mobile-menu__wrapper" onclick="document.getElementById('menu-switch').checked = false;">
 					<nav class="mobile-menu__box"
-						style="background:linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url(./assets/images/slogan/maid-with-love-text-rotate.webp) no-repeat right bottom / 250px 300px;">
+						style="background:linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.8)), url(./assets/images/slogan/maid-with-love-text-rotate.webp) no-repeat right bottom / 250px 300px;">
 						<ul class="nav__list">
 							<li>
 								<a href="index.html">Домой</a>
@@ -356,21 +356,22 @@
 				</div>
 			</div>
 
-			<ul class="header__soc1als visible-mobile">
+			<ul class="header__soc1als visible-tablet">
 				<li>
-					<a href="viber://chat?number=%2B375297869845" aria-label="social-icon" target="_blank">
+					<a href="viber://chat?number=%2B375297869845" aria-label="viber" target="_blank" rel="noopener noreferrer">
 						<img src="./assets/images/icons/viber-icon.svg" width="36" height="36" alt="" aria-hidden="true">
 					</a>
 				</li>
 
 				<li>
-					<a href="instagram://user?username=inna_3179" aria-label="social-icon" target="_blank">
+					<a href="instagram://user?username=inna_3179" aria-label="instagram" target="_blank"
+						rel="noopener noreferrer">
 						<img src="./assets/images/icons/inst-icon.svg" width="36" height="36" alt="" aria-hidden="true">
 					</a>
 				</li>
 
 				<li>
-					<a href="https://t.me/+375297869845" aria-label="social-icon" target="_blank">
+					<a href="https://t.me/+375297869845" aria-label="telegram" target="_blank" rel="noopener noreferrer">
 						<img src="./assets/images/icons/telegram-icon.svg" width="36" height="36" alt="" aria-hidden="true">
 					</a>
 				</li>
@@ -1090,7 +1091,8 @@
 
 		<div class="container">
 			<a class="footer__logo logo fade-in" data-delay="200" href="index.html">
-				<img class="logo__image" src="./assets/images/logo-big-red.svg" width="127" height="100" alt="Логотип tortInka">
+				<img class="logo__image" src="./assets/images/logo/logo-big-red.svg" width="127" height="100"
+					alt="Логотип tortInka">
 			</a>
 
 			<div class="footer__slogan h3 fade-in" data-delay="300">
@@ -1154,7 +1156,7 @@
 						</use>
 					</svg>
 
-					<span>Политика конфеденциальности</span>
+					<span>Политика конфиденциальности</span>
 				</a>
 			</div>
 

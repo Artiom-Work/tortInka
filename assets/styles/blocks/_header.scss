@@ -29,19 +29,27 @@
   }
 
   &__nav {
-    max-width: rem(800);
     width: 100%;
     margin-inline: auto;
 
     ul {
+      max-width: rem(800);
+      margin-inline: auto;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: fluid(100, 20);
 
-      li:nth-child(2) {
+      li:nth-child(2):nth-last-child(3),
+      li:nth-child(3):nth-last-child(4),
+      li:nth-child(4):nth-last-child(5),
+      li:nth-child(5):nth-last-child(6) {
         margin-right: auto;
       }
+    }
+
+    ul:has(:nth-child(5)) {
+      max-width: unset;
     }
   }
 
@@ -73,6 +81,7 @@
     }
   }
 }
+
 @include mobile-s-media {
   .header {
     &__soc1als {
