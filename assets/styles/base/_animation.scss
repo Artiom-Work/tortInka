@@ -74,6 +74,57 @@
     background-position: -5840% 0%;
   }
 }
+
+@keyframes bounce-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(rem(-5));
+  }
+}
+
+@keyframes bounce-x {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(rem(-5));
+  }
+}
+
+@keyframes vibrate-phone {
+  0%,
+  70%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  72%,
+  76%,
+  80%,
+  84% {
+    transform: rotate(-5deg);
+  }
+
+  74%,
+  78%,
+  82%,
+  86% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes rotate-slow {
+  from {
+    rotate: 0deg;
+  }
+  to {
+    rotate: 360deg;
+  }
+}
 /*  ======================= */
 /* ==== END Animations ==== */
 /*  ======================= */

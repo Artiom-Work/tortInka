@@ -124,6 +124,27 @@
   background-color: var(--color-purple-dark);
 }
 
+.red-chocko-bg {
+  background:
+    radial-gradient(
+      ellipse at 15% 15%,
+      color-mix(in srgb, var(--color-rose-dark), transparent 60%) 0%,
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse at 85% 85%,
+      color-mix(in srgb, var(--color-red), transparent 50%) 0%,
+      transparent 65%
+    ),
+    radial-gradient(
+      circle at 50% 40%,
+      color-mix(in srgb, var(--color-gold), transparent 85%) 0%,
+      transparent 75%
+    ),
+    linear-gradient(135deg, #340e17 0%, #1a070b 100%);
+  background-color: var(--color-dark-red);
+}
+
 .top-header-bg {
   background:
     radial-gradient(
@@ -150,6 +171,7 @@
     );
   background-color: var(--color-dark);
 }
+
 /* Cusrom scroll-bar */
 // .scroll-y {
 //   overflow-y: auto;

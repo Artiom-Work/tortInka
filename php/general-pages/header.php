@@ -59,7 +59,7 @@
 
 				<div class="mobile-menu__wrapper" onclick="document.getElementById('menu-switch').checked = false;">
 					<nav class="mobile-menu__box"
-						style="background:linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.8)), url(<?php echo esc_url( get_field('mobile_menu_bg_image' , get_settings_page_id() ) ); ?>) no-repeat right bottom / 250px 300px;">
+						style="background:linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.8)), url(<?php echo esc_url( get_field('mobile_menu_bg_image' , get_settings_page_id())); ?>) no-repeat right bottom / 250px 300px;">
 						<ul class="nav__list">
 							<?php foreach ( $mobile_items as $item ) : ?>
 								<li>

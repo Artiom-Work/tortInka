@@ -41,16 +41,20 @@
 
   &__wrapper {
     position: absolute;
+    width: fluid(360, 185);
+    height: fluid(460, 236);
     top: 50%;
     left: 50%;
     translate: -50% -50%;
+    border-radius: var(--border-radius-big);
+    overflow: hidden;
+    filter: drop-shadow(
+      rgba(255, 255, 255, 0.25) #{rem(0)} #{rem(1)} #{rem(14)}
+    );
   }
 
   &__image {
     z-index: 20;
-    filter: drop-shadow(
-      rgba(255, 255, 255, 0.25) #{rem(0)} #{rem(1)} #{rem(14)}
-    );
   }
 
   &__text {

@@ -104,7 +104,8 @@
       @include square(rem(44));
       content: "";
       right: 0;
-      background: url(../../assets/images/icons/round-hearts-icon.webp);
+      background: var(--faqButtonIcon) no-repeat center / cover;
+      animation: rotate-slow 22.5s ease-in-out infinite;
       border-radius: 50%;
     }
 
@@ -145,5 +146,11 @@
         list-style: disc;
       }
     }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accordion__title::before {
+    animation: none;
   }
 }

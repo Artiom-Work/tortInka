@@ -9,6 +9,11 @@
     @include fluid-text(24, 20);
 
     white-space: nowrap;
+
+    svg {
+      animation: vibrate-phone 6s ease-in-out infinite;
+      will-change: transform;
+    }
   }
 
   @include hover {
@@ -55,6 +60,13 @@
       fill: var(--color-accent);
     }
   }
+
+  &--animate {
+    svg {
+      animation: bounce-y 2.5s ease-in-out infinite;
+      will-change: transform;
+    }
+  }
 }
 @include mobile-s-media {
   .contacts-link {
@@ -64,5 +76,11 @@
         height: rem(30);
       }
     }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contacts-link--animate svg,
+  .contacts-link--phone svg {
+    animation: none;
   }
 }

@@ -1,0 +1,172 @@
+@use "../healpers" as *;
+@use "../../styles/base/utils" as *;
+@use "reviews-list";
+
+/* ==== Section blog ==== */
+.blog {
+  padding-block: rem(30);
+
+  &__list {
+    li .current-topic__post {
+      grid-template-columns: auto auto;
+      grid-template-areas:
+        "image header"
+        "image text"
+        "image action"
+        "reviews reviews";
+    }
+
+    li:nth-child(odd) {
+      .current-topic__post {
+        grid-template-columns: auto auto;
+        grid-template-areas:
+          "header image"
+          "text image"
+          "action image"
+          "reviews reviews";
+      }
+    }
+
+    > li {
+      position: relative;
+    }
+
+    > li:not(:last-child):after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      height: rem(2);
+      background: linear-gradient(
+        to right,
+        transparent,
+        var(--color-accent-fourth),
+        transparent
+      );
+    }
+  }
+
+  .current-topic {
+    padding-block: fluid(30, 10);
+    padding-inline: 0;
+
+    &__action {
+      display: flex;
+      justify-content: center;
+      align-self: end;
+      margin-bottom: rem(20);
+    }
+
+    &__image-wrapper {
+      margin-bottom: rem(20);
+    }
+  }
+
+  time {
+    color: var(--color-accent-fourth);
+  }
+
+  &__title {
+    @include fluid-text(60, 35);
+
+    position: relative;
+    color: var(--color-accent);
+    letter-spacing: 0.05em;
+    text-align: center;
+    text-shadow: var(--accent-text-shadow-medium);
+    padding-bottom: fluid(45, 20);
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      height: rem(3);
+      background: linear-gradient(
+        to right,
+        transparent,
+        var(--color-accent),
+        transparent
+      );
+    }
+  }
+
+  &__add-button {
+    @include reset-button;
+    @include flex-center;
+    @include fluid-text(22, 18);
+
+    justify-self: center;
+    color: var(--color-gray-light);
+
+    span {
+      position: relative;
+      transition-duration: var(--transition-duration);
+    }
+
+    span::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      translate: -50%;
+      width: 0;
+      height: rem(2.5);
+      background: linear-gradient(
+        to right,
+        transparent,
+        var(--color-accent-third-bright),
+        transparent
+      );
+      transition-duration: inherit;
+    }
+
+    svg {
+      fill: var(--color-accent-third-bright);
+      animation: bounce-y 2.5s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    @include hover {
+      filter: brightness(85%);
+
+      span::after {
+        width: 100%;
+      }
+    }
+
+    @include speciall-active {
+      scale: 0.98;
+      filter: brightness(75%);
+    }
+  }
+}
+
+@include tablet-media {
+  .blog {
+    .current-topic {
+      &__action {
+        align-self: center;
+      }
+    }
+
+    &__add-button {
+      span:after {
+        width: 100%;
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blog__add-button svg {
+    animation: none;
+  }
+}
+/* ==================================== */
+/* ==== END  Block callback-oreder ==== */
+/* ==================================== */

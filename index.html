@@ -351,6 +351,26 @@
 							<li>
 								<a href="page-about-me.html">Обо мне</a>
 							</li>
+
+							<li>
+								<a href="page-about-me.html#reviews">Отзывы</a>
+							</li>
+
+							<li>
+								<a href="index.html#how-works-title">Как я работаю</a>
+							</li>
+
+							<li>
+								<a href="index.html#current-topic-title">Сегодня на&nbsp;столе</a>
+							</li>
+
+							<li>
+								<a href="index.html#faq-title">Частые вопросы</a>
+							</li>
+
+							<li>
+								<a href="page-about-me.html#blog-title">Дневник кондитера</a>
+							</li>
 						</ul>
 					</nav>
 				</div>
@@ -384,11 +404,11 @@
 			<h1 class="visually-hidden">Торты на заказ в Гомеле</h1>
 
 			<div class="parallax-bg parallax-bg--main"
-				style="background: url('./assets/images/hero/hero-background-image-2.webp') no-repeat top center / cover;">
+				style="background: url('./assets/images/hero/hero-home-page-bg-img-main.webp') no-repeat top center / cover;">
 			</div>
 
 			<div class="parallax-bg parallax-bg--secondary"
-				style="background: url('./assets/images/hero/hero-background-image.webp') no-repeat top center / cover;">
+				style="background: url('./assets/images/hero/hero-home-page-bg-img-paralax.webp') no-repeat top center / cover;">
 			</div>
 
 			<div class="container">
@@ -399,13 +419,13 @@
 						<p>Сделано с&nbsp;любовью</p>
 					</div>
 
-					<button class="hero__button button" type="button" title="Заказать" data-open-modal="callBackModal">
+					<button class="button" type="button" title="Заказать" data-open-modal="callBackModal">
 						Попробовать
 					</button>
 				</div>
 
 				<figure class="hero__image">
-					<img src="./assets/images/hero/hero-main-image.webp" width="345" height="300" alt="Детский торт">
+					<img src="./assets/images/hero/hero-home-page-main-image.webp" width="345" height="300" alt="Детский торт">
 				</figure>
 			</div>
 		</section>
@@ -523,7 +543,7 @@
 						<li class="swiper-slide">
 							<article class="favorites__card coffee-bg">
 								<figure class="favorites__card-image-wrapper image-slot preloader-block">
-									<a href="./assets/images/products/my-self-pumpkins-favorite-cake-i-love-her.webp" target="_blank">
+									<a href="./assets/images/products/favorite-cake-4-big.webp" target="_blank">
 										<img class="favorites__card-image" src="./assets/images/products/favorite-cake-4.webp" width="280"
 											height="280" alt="Торт победный" loading="lazy">
 									</a>
@@ -558,7 +578,9 @@
 			</div>
 		</section>
 
-		<section class="how-works container fade-in" aria-labelledby="how-works-title">
+		<section class="how-works container fade-in" aria-labelledby="how-works-title"
+			style="--howWorksListItemIcon: url('/assets/images/how-works/choco-drop.webp');">
+
 			<div class="parallax-bg parallax-bg--main"
 				style="background: url('./assets/images/how-works/how-works-bg-main.webp') no-repeat top center / cover;">
 			</div>
@@ -672,19 +694,21 @@
 		</section>
 
 		<section class="current-topic container fade-in" aria-labelledby="current-topic-title">
-			<h2 class="visually-hidden">Тема для на сайте tortInka</h2>
+			<h2 class="visually-hidden">Тема дня на сайте tortInka</h2>
 
-			<figure class="current-topic__image-wrapper image-slot preloader-block fade-in" data-delay="600">
-				<img class="current-topic__image" src="./assets/images/current-topic/current-topic-2.webp" width="450"
-					height="450" alt="С Днём Рождения, Инна" loading="lazy">
-			</figure>
+			<article class="current-topic__post">
+				<header class="current-topic__header fade-in" data-delay="400">
+					<h3 class="current-topic__title" id="current-topic-title">
+						Сегодня на&nbsp;столе
+					</h3>
+				</header>
 
-			<article class="current-topic__body">
-				<h3 class="current-topic__title fade-in" data-delay="400" id="current-topic-title">
-					Сегодня на&nbsp;столе
-				</h3>
+				<figure class="current-topic__image-wrapper image-slot preloader-block fade-in" data-delay="600">
+					<img class="current-topic__image" src="./assets/images/current-topic/current-topic-2.webp" width="450"
+						height="450" alt="С Днём Рождения, Инна" loading="lazy">
+				</figure>
 
-				<div class="current-topic__text  fade-in" data-delay="400">
+				<div class="current-topic__text fade-in" data-delay="400">
 					<p>
 						<em>
 							&laquo;В&nbsp;48&nbsp;лет я&nbsp;не&nbsp;боюсь начинать заново. Я&nbsp;не&nbsp;боюсь пробовать, ошибаться,
@@ -701,8 +725,14 @@
 					<p class="current-topic__text-author fade-in" data-delay="700">Инна Чаплина...</p>
 				</div>
 
-				<div class="contacts-link fade-in" data-delay="400">
-					<a class="current-topic__link contacts-link" href="page-about-me.html">Читать больше обо мне&nbsp;&rarr;</a>
+				<div class="current-topic__action contacts-link fade-in" data-delay="400">
+					<a class="current-topic__link contacts-link" href="page-about-me.html#blog-title">
+						<span>Читать все записи</span>
+
+						<svg width="40" height="40" aria-hidden="true" focusable="false">
+							<use xlink:href="/assets/images/icons/sprite-icons.svg#right-arrow"></use>
+						</svg>
+					</a>
 				</div>
 			</article>
 		</section>
@@ -757,7 +787,7 @@
 				</div>
 
 				<div class="contacts__action callback-order brand-bg fade-in" data-delay="400">
-					<form class="callback-order__form callback-order__form--contacts-block custom-form" action="" data-ajax-form
+					<form class="callback-order__form callback-order__form--contacts-block custom-form" data-ajax-form
 						data-success-modal="succSubmitModal" data-error-modal="errorSubmitModal">
 						<span>
 							<label for="userName">Как к&nbsp;вам лучше обращаться?</label>
@@ -810,7 +840,7 @@
 						</a>
 					</li>
 
-					<li class="contacts-link">
+					<li class="contacts-link contacts-link--animate">
 						<a href="https://yandex.by/maps/-/CTBPFJJA" target="_blank" rel="noopener noreferrer">
 							<svg width="44" height="44">
 								<use xlink:href="./assets/images/icons/sprite-icons.svg#location-point">
@@ -826,7 +856,9 @@
 			</div>
 		</section>
 
-		<section class="faq container fade-in" aria-labelledby="faq-title">
+		<section class="faq container fade-in" aria-labelledby="faq-title"
+			style="--faqButtonIcon: url('/assets/images/icons/round-hearts-icon.webp');">
+
 			<h2 class="faq__title h2 fade-in" data-delay="400" id="faq-title">
 				Частые Вопросы
 			</h2>
@@ -1102,7 +1134,7 @@
 			</div>
 
 			<ul class="footer__connect-list">
-				<li class="contacts-link fade-in" data-delay="200">
+				<li class="contacts-link contacts-link--animate fade-in" data-delay="200">
 					<a href="https://yandex.by/maps/-/CTBPFJJA" target="_blank" rel="noopener noreferrer">
 						<svg width="44" height="44">
 							<use xlink:href="./assets/images/icons/sprite-icons.svg#location-point">
@@ -1274,7 +1306,7 @@
 				</div>
 
 				<div class="callback-order__action">
-					<form class="callback-order__form custom-form" action="" data-ajax-form data-success-modal="succSubmitModal"
+					<form class="callback-order__form custom-form" data-ajax-form data-success-modal="succSubmitModal"
 						data-error-modal="errorSubmitModal">
 						<span>
 							<label for="customerName">Как к&nbsp;вам лучше обращаться?</label>

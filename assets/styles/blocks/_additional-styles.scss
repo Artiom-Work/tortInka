@@ -434,8 +434,7 @@ body.single-product.woocommerce-page {
     .woocommerce-Reviews {
       .commentlist {
         position: relative;
-        padding-bottom: rem(20);
-        margin-bottom: rem(20) !important;
+        margin-bottom: rem(40) !important;
 
         li {
           img {
@@ -446,7 +445,7 @@ body.single-product.woocommerce-page {
         &::after {
           content: "";
           position: absolute;
-          bottom: 0;
+          bottom: rem(-20);
           left: 50%;
           transform: translateX(-50%);
           border-radius: 50%;
@@ -542,7 +541,7 @@ body.single-product.woocommerce-page {
         }
 
         label:has(:not(input[type="checkbox"])) {
-          color: var(--color-gold);
+          color: var(--color-accent-fourth);
         }
 
         input[type="checkbox"] {
@@ -585,7 +584,7 @@ body.single-product.woocommerce-page {
           }
 
           &:focus {
-            box-shadow: 0 0 0 rem(2) var(--color-gold);
+            box-shadow: 0 0 0 rem(2) var(--color-accent-fourth);
           }
 
           &:-webkit-autofill,
@@ -652,7 +651,7 @@ body.single-product.woocommerce-page {
     letter-spacing: 0.5em;
     font-weight: 700;
     line-height: 0.5;
-    color: var(--color-gold);
+    color: var(--color-accent-fourth);
     text-shadow: var(--accent-text-shadow);
   }
 
@@ -661,7 +660,7 @@ body.single-product.woocommerce-page {
   }
 
   .meta {
-    color: var(--color-gold);
+    color: var(--color-accent-fourth);
   }
 
   .description {

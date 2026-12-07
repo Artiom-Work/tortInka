@@ -108,7 +108,7 @@
 
 		.loader__trace-svg {
 			position: absolute;
-			top: -1.25rem !important;
+			top: -0.25rem !important;
 			left: 0.25rem;
 			right: -0.25rem;
 			bottom: 0;
@@ -349,6 +349,26 @@
 							<li>
 								<a href="page-about-me.html">Обо мне</a>
 							</li>
+
+							<li>
+								<a href="page-about-me.html#reviews">Отзывы</a>
+							</li>
+
+							<li>
+								<a href="index.html#how-works-title">Как я работаю</a>
+							</li>
+
+							<li>
+								<a href="index.html#current-topic-title">Сегодня на&nbsp;столе</a>
+							</li>
+
+							<li>
+								<a href="index.html#faq-title">Частые вопросы</a>
+							</li>
+
+							<li>
+								<a href="page-about-me.html#blog-title">Дневник кондитера</a>
+							</li>
 						</ul>
 					</nav>
 				</div>
@@ -382,16 +402,17 @@
 			<h1 class="visually-hidden">Инна Чаплина. Обо мне на сайте tortInka</h1>
 
 			<div class="parallax-bg parallax-bg--main"
-				style="background: url('./assets/images/about-me/about-paralax-static-bg.webp') no-repeat top center / cover;">
+				style="background: url('./assets/images/hero/hero-about-me-page-bg-img-main.webp') no-repeat top center / cover;">
 			</div>
 
 			<div class="parallax-bg parallax-bg--secondary"
-				style="background: url('./assets/images/hero/hero-background-image.webp') no-repeat top center / cover;">
+				style="background: url('./assets/images/hero/hero-home-page-bg-img-paralax.webp') no-repeat top center / cover;">
 			</div>
 
 			<div class="container">
 				<figure class="hero__image hero__image--about-page">
-					<img src="./assets/images/about-me/about-me-main.webp" width="500" height="650" alt="Инна Чаплина">
+					<img src="./assets/images/hero/hero-about-me-page-main-image.webp" width="500" height="650"
+						alt="Инна Чаплина">
 				</figure>
 
 				<div class="hero__body">
@@ -401,8 +422,10 @@
 					</h2>
 
 					<div class="hero__text hero__text--about-page">
-						<p>На&nbsp;этой странице&nbsp;&mdash; всё, что я&nbsp;люблю в&nbsp;своём деле. И&nbsp;немного того, что
-							делает меня той, кто я&nbsp;есть.</p>
+						<p>
+							На&nbsp;этой странице&nbsp;&mdash; всё, что я&nbsp;люблю в&nbsp;своём деле. И&nbsp;немного того, что
+							делает меня той, кто я&nbsp;есть.
+						</p>
 					</div>
 
 					<div class="hero__subtitle hero__subtitle--about-page">
@@ -412,7 +435,7 @@
 			</div>
 		</section>
 
-		<section class="story container">
+		<section class="story container" aria-labelledby="story-title">
 			<div class="parallax-bg parallax-bg--main"
 				style="background: url('./assets/images/about-me/about-me-story-bg-main.webp') no-repeat top center / cover;">
 			</div>
@@ -429,7 +452,7 @@
 			<ul class="story__list">
 				<li>
 					<article class="story__chapter">
-						<h3 class="story__title fade-in" data-delay="400">
+						<h3 class="story__title fade-in" id="story-title" data-delay="400">
 							Профессия&nbsp;&mdash; кондитер
 						</h3>
 
@@ -612,6 +635,743 @@
 				</li>
 			</ul>
 		</section>
+
+		<section class="blog container" aria-labelledby="blog-title">
+			<h2 class="blog__title h2" id="blog-title">
+				Мир за&nbsp;моим столом
+			</h2>
+
+			<ul class="blog__list" data-js-blog-list>
+				<li>
+					<section class="current-topic fade-in" data-delay="400">
+						<h3 class="visually-hidden">
+							<span>Запись из блога Инны Чаплиной на сайте tortInka от </span>
+							<time datetime="2026-10-01">01.10.2026</time>
+						</h3>
+
+						<article class="current-topic__post">
+							<header class="current-topic__header fade-in" data-delay="400">
+								<h4 class="current-topic__title">
+									<span class="visually-hidden">
+										Запись из блога Инны Чаплиной на сайте tortInka от
+									</span>
+
+									<time datetime="2026-10-01">01.10.2026</time>
+
+									<span class="tooltip">
+										<button class="tooltip__trigger" type="button" aria-describedby="topic-tooltip">
+											<svg width="18" height="18" aria-hidden="true" focusable="false">
+												<use xlink:href="/assets/images/icons/sprite-icons.svg#info-icon"></use>
+											</svg>
+											<span class="visually-hidden">Заголовок записи</span>
+										</button>
+
+										<span class="tooltip__content" role="tooltip" id="topic-tooltip">
+											11 лет вместе (2026)
+										</span>
+									</span>
+								</h4>
+							</header>
+
+							<figure class="current-topic__image-wrapper image-slot preloader-block fade-in" data-delay="600">
+								<img class="current-topic__image" src="./assets/images/current-topic/current-topic-7.webp" width="450"
+									height="450" alt="Торт - Чистая любовь" loading="lazy">
+							</figure>
+
+							<div class="current-topic__text fade-in" data-delay="400">
+								<p>
+									<em>
+										Одиннадцать лет&nbsp;&mdash; это не&nbsp;просто цифра в&nbsp;календаре. Это ежедневный выбор,
+										который мы&nbsp;делаем каждое утро. Выбор в&nbsp;пользу честности, преданности и&nbsp;обоюдной
+										самоотдачи. Ведь любовь&nbsp;&mdash; это не&nbsp;крест, который нужно тянуть всю жизнь,
+										а&nbsp;осознанное решение быть рядом. И&nbsp;только там, где есть абсолютная прозрачность
+										и&nbsp;полное доверие без границ, отношения способны выдержать любые испытания временем. Пусть
+										в&nbsp;вашей истории никогда не&nbsp;будет места красивым иллюзиям и&nbsp;удобной лжи. Пусть рядом
+										всегда будет тот, кто ценит вашу искренность так&nbsp;же сильно, как и&nbsp;вы. И&nbsp;пусть каждый
+										совместный год будет доказательством того, что настоящий выбор&nbsp;&mdash; это выбор в&nbsp;пользу
+										правды..
+									</em>
+								</p>
+
+								<p class="current-topic__text-author fade-in" data-delay="700">Инна Чаплина...</p>
+							</div>
+
+							<div class="current-topic__action fade-in" data-delay="400">
+								<button class="button coffee-bg" type="button" title="Оставить отзыв" data-open-modal="commentModal">
+									Оставить комментарий
+								</button>
+							</div>
+
+							<section class="current-topic__reviews fade-in" data-delay="400">
+								<h5 class="visually-hidden">Отзывы к записи</h5>
+
+								<ul class="reviews-list">
+									<li class="reviews-list__item fade-in" data-delay="400">
+										<figure>
+											<blockquote class="reviews-list__text">
+												<p>
+													Очень теплая и&nbsp;трогательная история! Читается легко, а&nbsp;фотография торта прекрасно
+													дополняет атмосферу. Спасибо за&nbsp;искренность.
+												</p>
+											</blockquote>
+
+											<figcaption class="reviews-list__author">
+												<cite>Мария Ковалева</cite>&nbsp;&mdash;&nbsp;
+												<time datetime="2026-10-02" class="reviews-list__date">02.10.2026</time>
+											</figcaption>
+										</figure>
+									</li>
+
+									<li class="reviews-list__item fade-in" data-delay="400">
+										<figure>
+											<blockquote class="reviews-list__text">
+												<p>
+													Читала вашу новую запись и&nbsp;мурашки по&nbsp;коже. Очень глубокие мысли, а&nbsp;торт
+													на&nbsp;фото выглядит просто потрясающе!
+												</p>
+											</blockquote>
+
+											<figcaption class="reviews-list__author">
+												<cite>Екатерина Смирнова</cite>&nbsp;&mdash;&nbsp;
+												<time datetime="2026-10-03" class="reviews-list__date">03.10.2026</time>
+											</figcaption>
+										</figure>
+									</li>
+
+									<li class="reviews-list__item fade-in" data-delay="400">
+										<figure>
+											<blockquote class="reviews-list__text">
+												<p>
+													Очень жизненно и&nbsp;глубоко. Согласен, что честность и&nbsp;прозрачность&nbsp;&mdash; это
+													фундамент любых отношений. Фотография с&nbsp;тортом идеально дополняет эту историю, получилось
+													очень атмосферно.
+												</p>
+											</blockquote>
+
+											<figcaption class="reviews-list__author">
+												<cite>Дмитрий Волков</cite>&nbsp;&mdash;&nbsp;
+												<time datetime="2026-10-04" class="reviews-list__date">04.10.2026</time>
+											</figcaption>
+										</figure>
+									</li>
+
+									<li class="reviews-list__item fade-in" data-delay="400">
+										<figure>
+											<blockquote class="reviews-list__text">
+												<p>
+													Прочитала текст на&nbsp;одном дыхании. Очень искренне и&nbsp;правильно сказано
+													про&nbsp;доверие и&nbsp;ежедневный выбор. Торт на&nbsp;фото выглядит как настоящее
+													произведение искусства.
+												</p>
+											</blockquote>
+
+											<figcaption class="reviews-list__author">
+												<cite>Анна Лебедева</cite>&nbsp;&mdash;&nbsp;
+												<time datetime="2026-10-05" class="reviews-list__date">05.10.2026</time>
+											</figcaption>
+										</figure>
+									</li>
+								</ul>
+							</section>
+						</article>
+					</section>
+				</li>
+
+				<li>
+					<section class="current-topic fade-in" data-delay="400">
+						<h3 class="visually-hidden">
+							<span>Запись из блога Инны Чаплиной на сайте tortInka от </span>
+							<time datetime="2026-09-21">21.09.2026</time>
+						</h3>
+
+						<article class="current-topic__post">
+							<header class="current-topic__header fade-in" data-delay="400">
+								<h4 class="current-topic__title">
+									<span class="visually-hidden">
+										Запись из блога Инны Чаплиной на сайте tortInka от
+									</span>
+
+									<time datetime="2026-09-21">21.09.2026</time>
+
+									<span class="tooltip">
+										<button class="tooltip__trigger" type="button" aria-describedby="topic-tooltip">
+											<svg width="18" height="18" aria-hidden="true" focusable="false">
+												<use xlink:href="/assets/images/icons/sprite-icons.svg#info-icon"></use>
+											</svg>
+											<span class="visually-hidden">Заголовок записи</span>
+										</button>
+
+										<span class="tooltip__content" role="tooltip" id="topic-tooltip">
+											Международный день мира (2026)
+										</span>
+									</span>
+								</h4>
+							</header>
+
+							<figure class="current-topic__image-wrapper image-slot preloader-block fade-in" data-delay="600">
+								<img class="current-topic__image" src="./assets/images/current-topic/current-topic-6.webp" width="450"
+									height="450" alt="Торт - ты моя вторая половинка" loading="lazy">
+							</figure>
+
+							<div class="current-topic__text fade-in" data-delay="400">
+								<p>
+									<em>
+										&laquo;Сегодня Международный день мира. И&nbsp;мы&nbsp;часто говорим о&nbsp;мире как о&nbsp;чем-то
+										глобальном, забывая, что он&nbsp;начинается с&nbsp;каждого из&nbsp;нас. Для кого-то настоящий
+										мир&nbsp;&mdash; это возможность просто жить так, как хочется. Не&nbsp;оглядываться назад,
+										не&nbsp;сомневаться в&nbsp;своем выборе и&nbsp;позволить себе наслаждаться каждым днем без лишних
+										мыслей. И&nbsp;никакие чужие обиды, укоры совести или сломанные судьбы не&nbsp;должны омрачать этот
+										хрупкий баланс, на&nbsp;котором держится ваш личный мир. Ведь личное спокойствие
+										и&nbsp;гармония&nbsp;&mdash; это та&nbsp;высшая ценность, ради которой можно пожертвовать абсолютно
+										всем. Пусть в&nbsp;вашем доме всегда будет тихо и&nbsp;спокойно. Пусть ничто не&nbsp;нарушает вашего
+										личного счастья, а&nbsp;всё, что было раньше, останется лишь далёким воспоминанием.
+										С&nbsp;праздником!&raquo;
+									</em>
+								</p>
+
+								<p class="current-topic__text-author fade-in" data-delay="700">Инна Чаплина...</p>
+							</div>
+
+							<div class="current-topic__action fade-in" data-delay="400">
+								<button class="button coffee-bg" type="button" title="Оставить отзыв" data-open-modal="commentModal">
+									Оставить комментарий
+								</button>
+							</div>
+
+							<section class="current-topic__reviews fade-in" data-delay="400">
+								<h5 class="visually-hidden">Отзывы к записи</h5>
+
+								<ul class="reviews-list">
+									<li class="reviews-list__item fade-in" data-delay="400">
+										<figure>
+											<blockquote class="reviews-list__text">
+												<p>
+													Очень глубокая мысль про личный мир. Согласна, что иногда самое важное&nbsp;&mdash; это
+													позволить себе жить так, как чувствуешь. А&nbsp;декор на&nbsp;фото с&nbsp;этими милыми
+													половинками просто покоряет!
+												</p>
+											</blockquote>
+
+											<figcaption class="reviews-list__author">
+												<cite>Ольга Николаева</cite>&nbsp;&mdash;&nbsp;
+												<time datetime="2026-09-22" class="reviews-list__date">22.09.2026</time>
+											</figcaption>
+										</figure>
+									</li>
+
+									<li class="reviews-list__item fade-in" data-delay="400">
+										<figure>
+											<blockquote class="reviews-list__text">
+												<p>
+													Спасибо за&nbsp;этот текст. Очень точно сказано про хрупкий баланс и&nbsp;умение отпускать
+													прошлое. Фотография отлично передает эту атмосферу спокойствия и&nbsp;гармонии.
+												</p>
+											</blockquote>
+
+											<figcaption class="reviews-list__author">
+												<cite>Сергей Иванов</cite>&nbsp;&mdash;&nbsp;
+												<time datetime="2026-09-23" class="reviews-list__date">23.09.2026</time>
+											</figcaption>
+										</figure>
+									</li>
+
+									<li class="reviews-list__item fade-in" data-delay="400">
+										<figure>
+											<blockquote class="reviews-list__text">
+												<p>
+													Прочитала на&nbsp;одном дыхании. Очень искренние и&nbsp;верные слова о&nbsp;том, что личное
+													спокойствие&nbsp;&mdash; это высшая ценность. И&nbsp;торт на&nbsp;фото выглядит как настоящее
+													произведение искусства!
+												</p>
+											</blockquote>
+
+											<figcaption class="reviews-list__author">
+												<cite>Наталья Павлова</cite>&nbsp;&mdash;&nbsp;
+												<time datetime="2026-09-24" class="reviews-list__date">24.09.2026</time>
+
+											</figcaption>
+										</figure>
+									</li>
+								</ul>
+							</section>
+						</article>
+					</section>
+				</li>
+
+				<li>
+					<section class="current-topic fade-in" data-delay="400">
+						<h3 class="visually-hidden">
+							<span>Запись из блога Инны Чаплиной на сайте tortInka от </span>
+							<time datetime="2026-09-01">01.09.2026</time>
+						</h3>
+
+						<article class="current-topic__post">
+							<header class="current-topic__header fade-in" data-delay="400">
+								<h4 class="current-topic__title">
+									<span class="visually-hidden">
+										Запись из блога Инны Чаплиной на сайте tortInka от
+									</span>
+
+									<time datetime="2026-09-01">01.09.2026</time>
+
+									<span class="tooltip">
+										<button class="tooltip__trigger" type="button" aria-describedby="topic-tooltip">
+											<svg width="18" height="18" aria-hidden="true" focusable="false">
+												<use xlink:href="/assets/images/icons/sprite-icons.svg#info-icon"></use>
+											</svg>
+											<span class="visually-hidden">Заголовок записи</span>
+										</button>
+
+										<span class="tooltip__content" role="tooltip" id="topic-tooltip">
+											Первое сентября (2026)
+										</span>
+									</span>
+								</h4>
+							</header>
+
+							<figure class="current-topic__image-wrapper image-slot preloader-block fade-in" data-delay="600">
+								<img class="current-topic__image" src="./assets/images/current-topic/current-topic-5.webp" width="450"
+									height="450" alt="Торт - с днём знаний" loading="lazy">
+							</figure>
+
+							<div class="current-topic__text fade-in" data-delay="400">
+								<p>
+									<em>
+										&laquo;Первое сентября&nbsp;&mdash; это всегда волнительно Глядя на&nbsp;тебя, такую взрослую
+										и&nbsp;красивую, я&nbsp;вспоминаю, как ты&nbsp;маленькой шла в&nbsp;первый класс. Время летит
+										невероятно быстро. Впереди девятый класс&nbsp;&mdash; время новых открытий, важных решений
+										и&nbsp;первых серьезных экзаменов. Твой торт&nbsp;&mdash; это мой способ сказать тебе: как&nbsp;бы
+										ни&nbsp;складывался этот год, знай, что дома тебя всегда ждут и&nbsp;в&nbsp;тебя всегда верят.
+										Учись, мечтай, пробуй. А&nbsp;я&nbsp;буду рядом. С&nbsp;Днём знаний, моя родная!&raquo;
+									</em>
+								</p>
+
+								<p class="current-topic__text-author fade-in" data-delay="700">Инна Чаплина...</p>
+							</div>
+
+							<div class="current-topic__action fade-in" data-delay="400">
+								<button class="button coffee-bg" type="button" title="Оставить отзыв" data-open-modal="commentModal">
+									Оставить комментарий
+								</button>
+							</div>
+
+							<section class="current-topic__reviews fade-in" data-delay="400">
+								<h5 class="visually-hidden">Отзывы к записи</h5>
+
+								<ul class="reviews-list">
+									<li class="reviews-list__item fade-in" data-delay="400">
+										<figure>
+											<blockquote class="reviews-list__text">
+												<p>
+													До&nbsp;слез трогательно. Как быстро летит время... Моя дочь тоже в&nbsp;этом году идет
+													в&nbsp;девятый класс. Спасибо за&nbsp;эти важные слова, обязательно скажу
+													их&nbsp;ей&nbsp;сегодня.
+												</p>
+											</blockquote>
+
+											<figcaption class="reviews-list__author">
+												<cite>Елена Соколова</cite>&nbsp;&mdash;&nbsp;
+												<time datetime="2026-09-01" class="reviews-list__date">01.09.2026</time>
+											</figcaption>
+										</figure>
+									</li>
+
+									<li class="reviews-list__item fade-in" data-delay="400">
+										<figure>
+											<blockquote class="reviews-list__text">
+												<p>
+													Очень душевно и&nbsp;по-родительски тепло. Главное, чтобы они знали, что за&nbsp;спиной
+													у&nbsp;них всегда есть надежный тыл. Удачи вам и&nbsp;вашей дочке в&nbsp;новом учебном году!
+												</p>
+											</blockquote>
+
+											<figcaption class="reviews-list__author">
+												<cite>Алексей Морозов</cite>&nbsp;&mdash;&nbsp;
+												<time datetime="2026-09-02" class="reviews-list__date">02.09.2026</time>
+											</figcaption>
+										</figure>
+									</li>
+
+									<li class="reviews-list__item fade-in" data-delay="400">
+										<figure>
+											<blockquote class="reviews-list__text">
+												<p>
+													Прекрасное пожелание. Девятый класс&nbsp;&mdash; действительно очень важный этап.
+													И&nbsp;здорово, что в&nbsp;такой волнительный день рядом есть такой красивый
+													и&nbsp;символичный подарок-торт, а&nbsp;главное&nbsp;&mdash; такая поддержка.
+												</p>
+											</blockquote>
+
+											<figcaption class="reviews-list__author">
+												<cite>Татьяна Белова</cite>&nbsp;&mdash;&nbsp;
+												<time datetime="2026-09-03" class="reviews-list__date">03.09.2026</time>
+											</figcaption>
+										</figure>
+									</li>
+								</ul>
+							</section>
+						</article>
+					</section>
+				</li>
+
+				<li class="hidden">
+					<section class="current-topic fade-in" data-delay="400">
+						<h3 class="visually-hidden">
+							<span>Запись из блога Инны Чаплиной на сайте tortInka от </span>
+							<time datetime="2026-08-21">21.08.2026</time>
+						</h3>
+
+						<article class="current-topic__post">
+							<header class="current-topic__header fade-in" data-delay="400">
+								<h4 class="current-topic__title">
+									<span class="visually-hidden">
+										Запись из блога Инны Чаплиной на сайте tortInka от
+									</span>
+
+									<time datetime="2026-08-21">21.08.2026</time>
+
+									<span class="tooltip">
+										<button class="tooltip__trigger" type="button" aria-describedby="topic-tooltip">
+											<svg width="18" height="18" aria-hidden="true" focusable="false">
+												<use xlink:href="/assets/images/icons/sprite-icons.svg#info-icon"></use>
+											</svg>
+											<span class="visually-hidden">Заголовок записи</span>
+										</button>
+
+										<span class="tooltip__content" role="tooltip" id="topic-tooltip">
+											Ябочный спас (2026)
+										</span>
+									</span>
+								</h4>
+							</header>
+
+							<figure class="current-topic__image-wrapper image-slot preloader-block fade-in" data-delay="600">
+								<img class="current-topic__image" src="./assets/images/current-topic/current-topic-4.webp" width="450"
+									height="450" alt="Торт - яблочный спас" loading="lazy">
+							</figure>
+
+							<div class="current-topic__text fade-in" data-delay="400">
+								<p>
+									<em>
+										&laquo;Яблочный Спас&nbsp;&mdash; время собирать плоды и&nbsp;радоваться урожаю. Но&nbsp;так бывает,
+										что за&nbsp;глянцевой кожурой скрывается горькая сердцевина. Мы&nbsp;привыкли судить
+										по&nbsp;внешнему блеску, забывая, что истинная сладость рождается изнутри. Пусть в&nbsp;этот день
+										каждый из&nbsp;нас найдёт в&nbsp;себе силы отличить настоящее от&nbsp;подделки, а&nbsp;ваши плоды
+										будут не&nbsp;только красивыми, но&nbsp;и&nbsp;по-настоящему чистыми. С&nbsp;праздником!&raquo;
+									</em>
+								</p>
+
+								<p class="current-topic__text-author fade-in" data-delay="700">Инна Чаплина...</p>
+							</div>
+
+							<div class="current-topic__action fade-in" data-delay="400">
+								<button class="button coffee-bg" type="button" title="Оставить отзыв" data-open-modal="commentModal">
+									Оставить комментарий
+								</button>
+							</div>
+
+							<section class="current-topic__reviews fade-in" data-delay="400">
+								<h5 class="visually-hidden">Отзывы к записи</h5>
+
+								<ul class="reviews-list">
+									<li class="reviews-list__item fade-in" data-delay="400">
+										<figure>
+											<blockquote class="reviews-list__text">
+												<p>
+													Очень красиво и&nbsp;точно сказано про глянец и&nbsp;внутреннюю суть. Действительно, иногда
+													самое важное скрыто от&nbsp;глаз, и&nbsp;нужно уметь видеть эту настоящую сладость. Спасибо
+													за&nbsp;важное напоминание!
+												</p>
+											</blockquote>
+
+											<figcaption class="reviews-list__author">
+												<cite>Ирина Смирнова</cite>&nbsp;&mdash;&nbsp;
+												<time datetime="2026-08-22" class="reviews-list__date">22.08.2026</time>
+											</figcaption>
+										</figure>
+									</li>
+
+									<li class="reviews-list__item fade-in" data-delay="400">
+										<figure>
+											<blockquote class="reviews-list__text">
+												<p>
+													С&nbsp;праздником! Очень светлая и&nbsp;теплая публикация. Фото с&nbsp;яблочным декором
+													невероятно атмосферное, сразу чувствуется приближение осени и&nbsp;этого доброго праздника.
+												</p>
+											</blockquote>
+
+											<figcaption class="reviews-list__author">
+												<cite>Михаил Орлов</cite>&nbsp;&mdash;&nbsp;
+												<time datetime="2026-08-23" class="reviews-list__date">23.08.2026</time>
+											</figcaption>
+										</figure>
+									</li>
+
+									<li class="reviews-list__item fade-in" data-delay="400">
+										<figure>
+											<blockquote class="reviews-list__text">
+												<p>
+													Прекрасные слова. Прочитать такое в&nbsp;праздничный день&nbsp;&mdash; как глоток свежего
+													воздуха. Желаю всем нам находить в&nbsp;жизни только настоящие, чистые чувства
+													и&nbsp;искренних людей рядом.
+												</p>
+											</blockquote>
+
+											<figcaption class="reviews-list__author">
+												<cite>Светлана Козлова</cite>&nbsp;&mdash;&nbsp;
+												<time datetime="2026-08-24" class="reviews-list__date">24.08.2026</time>
+											</figcaption>
+										</figure>
+									</li>
+								</ul>
+							</section>
+						</article>
+					</section>
+				</li>
+
+				<li class="hidden">
+					<section class="current-topic fade-in" data-delay="400">
+						<h3 class="visually-hidden">
+							<span>Запись из блога Инны Чаплиной на сайте tortInka от </span>
+							<time datetime="2026-08-09">09.08.2026</time>
+						</h3>
+
+						<article class="current-topic__post">
+							<header class="current-topic__header fade-in" data-delay="400">
+								<h4 class="current-topic__title">
+									<span class="visually-hidden">
+										Запись из блога Инны Чаплиной на сайте tortInka от
+									</span>
+
+									<time datetime="2026-08-09">09.08.2026</time>
+
+									<span class="tooltip">
+										<button class="tooltip__trigger" type="button" aria-describedby="topic-tooltip">
+											<svg width="18" height="18" aria-hidden="true" focusable="false">
+												<use xlink:href="/assets/images/icons/sprite-icons.svg#info-icon"></use>
+											</svg>
+											<span class="visually-hidden">Заголовок записи</span>
+										</button>
+
+										<span class="tooltip__content" role="tooltip" id="topic-tooltip">
+											День строителя (2026)
+										</span>
+									</span>
+								</h4>
+							</header>
+
+							<figure class="current-topic__image-wrapper image-slot preloader-block fade-in" data-delay="600">
+								<img class="current-topic__image" src="./assets/images/current-topic/current-topic-3.webp" width="450"
+									height="450" alt="Торт - мы строим будущее" loading="lazy">
+							</figure>
+
+							<div class="current-topic__text fade-in" data-delay="400">
+								<p>
+									<em>
+										&laquo;Быть строителем&nbsp;&mdash; это не&nbsp;просто профессия, это призвание создавать. Каждый
+										день вы&nbsp;вкладываете силы в&nbsp;то, чтобы мир вокруг становился лучше, прочнее и&nbsp;красивее.
+										За&nbsp;каждым домом и&nbsp;за&nbsp;каждой стеной стоит ваш труд, терпение и&nbsp;точность. Пусть
+										ваши творения стоят долго, а&nbsp;в&nbsp;каждом созданном вами пространстве всегда будет место для
+										тепла, уюта и&nbsp;счастья. С&nbsp;праздником, с&nbsp;Днём строителя!&raquo;
+									</em>
+								</p>
+
+								<p class="current-topic__text-author fade-in" data-delay="700">Инна Чаплина...</p>
+							</div>
+
+							<div class="current-topic__action fade-in" data-delay="400">
+								<button class="button coffee-bg" type="button" title="Оставить отзыв" data-open-modal="commentModal">
+									Оставить комментарий
+								</button>
+							</div>
+
+							<section class="current-topic__reviews fade-in" data-delay="400">
+								<h5 class="visually-hidden">Отзывы к записи</h5>
+
+								<ul class="reviews-list">
+									<li class="reviews-list__item fade-in" data-delay="400">
+										<figure>
+											<blockquote class="reviews-list__text">
+												<p>
+													Очень душевное поздравление. Согласен, что строительство&nbsp;&mdash; это в&nbsp;первую
+													очередь созидание. Здорово, что даже в&nbsp;такой профессиональный праздник на&nbsp;столе есть
+													место для настоящего искусства.
+												</p>
+											</blockquote>
+
+											<figcaption class="reviews-list__author">
+												<cite>Владимир Николаев</cite>&nbsp;&mdash;&nbsp;
+												<time datetime="2026-08-09">09.08.2026</time>
+											</figcaption>
+										</figure>
+									</li>
+
+									<li class="reviews-list__item fade-in" data-delay="400">
+										<figure>
+											<blockquote class="reviews-list__text">
+												<p>
+													С&nbsp;праздником всех причастных! Очень теплые слова. Фотография торта
+													впечатляет&nbsp;&mdash; столько мелких деталей, сразу видно ручную работу. Получилось
+													по-настоящему атмосферно.
+												</p>
+											</blockquote>
+
+											<figcaption class="reviews-list__author">
+												<cite>Анастасия Орлова</cite>&nbsp;&mdash;&nbsp;
+												<time datetime="2026-08-09">09.08.2026</time>
+											</figcaption>
+										</figure>
+									</li>
+
+									<li class="reviews-list__item fade-in" data-delay="400">
+										<figure>
+											<blockquote class="reviews-list__text">
+												<p>
+													Спасибо за&nbsp;эти слова. Самое главное в&nbsp;любом доме&nbsp;&mdash; это тепло, которое
+													в&nbsp;него вкладывают. И&nbsp;торт на&nbsp;фото выглядит как настоящий архитектурный шедевр,
+													очень красиво обыграна тема.
+												</p>
+											</blockquote>
+
+											<figcaption class="reviews-list__author">
+												<cite>Павел Семенов</cite>&nbsp;&mdash;&nbsp;
+												<time datetime="2026-08-09">09.08.2026</time>
+											</figcaption>
+										</figure>
+									</li>
+								</ul>
+							</section>
+						</article>
+					</section>
+				</li>
+
+				<li class="hidden">
+					<section class="current-topic fade-in" data-delay="400">
+						<h3 class="visually-hidden">
+							<span>Запись из блога Инны Чаплиной на сайте tortInka от </span>
+							<time datetime="2026-07-21">21.07.2026</time>
+						</h3>
+
+						<article class="current-topic__post">
+							<header class="current-topic__header fade-in" data-delay="400">
+								<h4 class="current-topic__title">
+									<span class="visually-hidden">
+										Запись из блога Инны Чаплиной на сайте tortInka от
+									</span>
+
+									<time datetime="2026-07-21">21.07.2026</time>
+
+									<span class="tooltip">
+										<button class="tooltip__trigger" type="button" aria-describedby="topic-tooltip">
+											<svg width="18" height="18" aria-hidden="true" focusable="false">
+												<use xlink:href="/assets/images/icons/sprite-icons.svg#info-icon"></use>
+											</svg>
+											<span class="visually-hidden">Заголовок записи</span>
+										</button>
+
+										<span class="tooltip__content" role="tooltip" id="topic-tooltip">
+											День рождения (2026)
+										</span>
+									</span>
+								</h4>
+							</header>
+
+							<figure class="current-topic__image-wrapper image-slot preloader-block fade-in" data-delay="600">
+								<img class="current-topic__image" src="./assets/images/current-topic/current-topic-2.webp" width="450"
+									height="450" alt="С днём Рождения, Инна" loading="lazy">
+							</figure>
+
+							<div class="current-topic__text fade-in" data-delay="400">
+								<p>
+									<em>
+										&laquo;В&nbsp;48&nbsp;лет я&nbsp;не&nbsp;боюсь начинать заново. Я&nbsp;не&nbsp;боюсь пробовать,
+										ошибаться, удивлять и&nbsp;удивляться. Потому что жизнь&nbsp;&mdash; это не&nbsp;возраст. Это
+										смелость быть собой, даже если ты&nbsp;совсем не&nbsp;похожа на&nbsp;ту, кем была вчера. Каждый
+										день&nbsp;&mdash; новый слой, новая начинка, новый декор. И&nbsp;я&nbsp;хочу, чтобы мой торт был
+										самым красивым. Пока я&nbsp;его пеку&nbsp;&mdash; я&nbsp;живу. А&nbsp;значит, всё только
+										начинается.&raquo;
+									</em>
+								</p>
+
+								<p class="current-topic__text-author fade-in" data-delay="700">Инна Чаплина...</p>
+							</div>
+
+							<div class="current-topic__action fade-in" data-delay="400">
+								<button class="button coffee-bg" type="button" title="Оставить отзыв" data-open-modal="commentModal">
+									Оставить комментарий
+								</button>
+							</div>
+
+							<section class="current-topic__reviews fade-in" data-delay="400">
+								<h5 class="visually-hidden">Отзывы к записи</h5>
+
+								<ul class="reviews-list">
+									<li class="reviews-list__item fade-in" data-delay="400">
+										<figure>
+											<blockquote class="reviews-list__text">
+												<p>
+													С&nbsp;Днём рождения, Инна! Очень вдохновляющие слова. Согласна, что возраст&nbsp;&mdash; это
+													лишь цифра, а&nbsp;жизнь действительно измеряется смелостью и&nbsp;желанием творить. Здоровья
+													вам и&nbsp;новых прекрасных &laquo;слоев&raquo;!
+												</p>
+											</blockquote>
+
+											<figcaption class="reviews-list__author">
+												<cite>Ольга Смирнова</cite>&nbsp;&mdash;&nbsp;
+												<time datetime="2026-07-21">21.07.2026</time>
+											</figcaption>
+										</figure>
+									</li>
+
+									<li class="reviews-list__item fade-in" data-delay="400">
+										<figure>
+											<blockquote class="reviews-list__text">
+												<p>
+													От&nbsp;всей души поздравляю! Пусть каждый новый день приносит только радость
+													и&nbsp;вдохновение. Ваши работы&nbsp;&mdash; это настоящее искусство, а&nbsp;этот торт
+													выглядит просто потрясающе!
+												</p>
+											</blockquote>
+
+											<figcaption class="reviews-list__author">
+												<cite>Наталья Кузнецова</cite>&nbsp;&mdash;&nbsp;
+												<time datetime="2026-07-21">21.07.2026</time>
+											</figcaption>
+										</figure>
+									</li>
+
+									<li class="reviews-list__item fade-in" data-delay="400">
+										<figure>
+											<blockquote class="reviews-list__text">
+												<p>
+													Прекрасный возраст для новых свершений! Читала и&nbsp;улыбалась, столько в&nbsp;этих словах
+													силы и&nbsp;мудрости. Счастья вам, семейного тепла и&nbsp;побольше поводов для гордости
+													за&nbsp;себя!
+												</p>
+											</blockquote>
+
+											<figcaption class="reviews-list__author">
+												<cite>Елена Попова</cite>&nbsp;&mdash;&nbsp;
+												<time datetime="2026-07-21">21.07.2026</time>
+											</figcaption>
+										</figure>
+									</li>
+								</ul>
+							</section>
+						</article>
+					</section>
+				</li>
+			</ul>
+
+			<button class="blog__add-button" type="button"
+				onclick="document.querySelectorAll('[data-js-blog-list] li.hidden').forEach(el => el.classList.remove('hidden')); this.classList.add('hidden');">
+				<span>Читать больше записей</span>
+
+				<svg width="40" height="40" aria-hidden="true" focusable="false">
+					<use xlink:href="/assets/images/icons/sprite-icons.svg#down-arrow"></use>
+				</svg>
+			</button>
+		</section>
 	</main>
 
 	<footer class="footer fade-in">
@@ -636,7 +1396,7 @@
 			</div>
 
 			<ul class="footer__connect-list">
-				<li class="contacts-link fade-in" data-delay="200">
+				<li class="contacts-link contacts-link--animate fade-in" data-delay="200">
 					<a href="https://yandex.by/maps/-/CTBPFJJA" target="_blank" rel="noopener noreferrer">
 						<svg width="44" height="44">
 							<use xlink:href="./assets/images/icons/sprite-icons.svg#location-point">
@@ -693,6 +1453,227 @@
 
 		</div>
 	</footer>
+
+	<dialog class="base-modal" id="succSubmitModal">
+		<form class="base-modal__close-overlay-wrapper" method="dialog">
+			<button class="base-modal__close-overlay" type="submit">
+				<span class="visually-hidden">Область закрытия модального окна уведомления об отправке комментария на сайте
+					tortInka</span>
+			</button>
+		</form>
+
+		<div class="base-modal__inner">
+			<section class="base-modal__content confirm-submit" aria-labelledby="succ-submit-title">
+				<h3 class="visually-hidden">Успешная отправка формы на сайте tortInka</h3>
+
+				<div>
+					<h4 class="confirm-submit__title h1" id="succ-submit-title">
+						Спасибо за&nbsp;ваш комментарий!
+					</h4>
+
+					<div class="confirm-submit__text">
+						<p>
+							Он&nbsp;появится на&nbsp;странице сразу после модерации.
+						</p>
+					</div>
+
+					<a class="button" href="./index.html">
+						Домой
+					</a>
+				</div>
+
+				<figure class="confirm-submit__image-wrapper image-slot preloader-block">
+					<img class="confirm-submit__image" src="./assets/images/modals/thank-you-lovely-cake.webp" width="450"
+						height="400" alt="Спасибо за ваш комметарий" loading="lazy">
+				</figure>
+			</section>
+		</div>
+	</dialog>
+
+	<dialog class="base-modal" id="errorSubmitModal">
+		<form class="base-modal__close-overlay-wrapper" method="dialog">
+			<button class="base-modal__close-overlay" type="submit">
+				<span class="visually-hidden">Область закрытия модального окна уведомления об успешной отправке заказа на сайте
+					tortInka</span>
+			</button>
+		</form>
+
+		<div class="base-modal__inner">
+			<section class="base-modal__content confirm-submit" aria-labelledby="confirm-submit-title">
+				<h3 class="visually-hidden">Сообщение пользователю об ошибке отправки данных на сайте tortInka</h3>
+
+				<div>
+					<h4 class="confirm-submit__title confirm-submit__title--fail h1" id="confirm-submit-title">
+						Что-то пошло не&nbsp;так&nbsp;.<br>
+						Извините&nbsp;...
+					</h4>
+
+					<div class="confirm-submit__text">
+						<p>
+							Попробуйте ещё раз...
+						</p>
+					</div>
+
+					<a class="button" href="./index.html">
+						Домой
+					</a>
+				</div>
+
+				<figure class="confirm-submit__image-wrapper image-slot preloader-block">
+					<img class="confirm-submit__image" src="./assets/images/modals/sorry-image.webp" width="450" height="400"
+						alt="Извините, что-то пошло не так" loading="lazy">
+				</figure>
+			</section>
+		</div>
+	</dialog>
+
+	<dialog class="base-modal" id="callBackModal">
+		<form class="base-modal__close-overlay-wrapper" method="dialog">
+			<button class="base-modal__close-overlay" type="submit">
+				<span class="visually-hidden">Область закрытия модального окна для заказа на сайте tortInka</span>
+			</button>
+		</form>
+
+		<div class="base-modal__inner">
+			<section class="base-modal__content callback-order">
+				<form class="base-modal__close-button-wrapper" method="dialog">
+					<button class="base-modal__close-button" type="submit">
+						<span class="visually-hidden">
+							Кнопка для закрывания заявки на обратный звонок
+						</span>
+
+						<svg class="base-modal__close-button-icon" width="44" height="44">
+							<use xlink:href="./assets/images/icons/sprite-icons.svg#close-circle-icon">
+							</use>
+						</svg>
+					</button>
+				</form>
+
+				<h3 class="visually-hidden">Заказ кондитерского изделия на сайте tortInka</h3>
+
+				<div class="callback-order__image-wrapper image-slot preloader-block">
+					<img class="callback-order__image" src="./assets/images/modals/callback-form-bg.webp" width="550" height="750"
+						alt="" aria-hidden="true">
+				</div>
+
+				<div class="callback-order__action">
+					<form class="callback-order__form custom-form" data-ajax-form data-success-modal="succSubmitModal"
+						data-error-modal="errorSubmitModal">
+						<span>
+							<label for="customerName">Как к&nbsp;вам лучше обращаться?</label>
+
+							<input id="customerName" name="name" placeholder="Мария Валентиновна">
+						</span>
+
+						<span>
+							<label for="phoneNumber">Ваш телефон</label>
+
+							<input id="phoneNumber" name="number" placeholder="(99) 999-99-99" data-js-input-mask="(00) 000-00-00"
+								required>
+						</span>
+
+						<span>
+							<label for="customerNote">Пожелания и&nbsp;предпочтения</label>
+
+							<textarea id="customerNote" name="note"
+								placeholder="Можно указать название торта, дату приготовления, пожелания к упаковке, особенности декора и прочее..."></textarea>
+						</span>
+
+						<span>
+							<label>
+								<input type="checkbox" required>
+
+								<span>Согласен(на) с
+									<a href="page-privacy-policy.html">политикой</a>
+									конфиденциальности
+								</span>
+
+							</label>
+						</span>
+
+						<button class="custom-form__button button preloader-block preloader-block--xs" type="submit"
+							title="Отправить заявку на обратный звонок">
+							Отправить заявку
+						</button>
+					</form>
+				</div>
+			</section>
+		</div>
+	</dialog>
+
+	<dialog class="base-modal" id="commentModal">
+		<form class="base-modal__close-overlay-wrapper" method="dialog">
+			<button class="base-modal__close-overlay" type="submit">
+				<span class="visually-hidden">Область закрытия модального окна для добавления комментария к записи блога Инны
+					Чаплиной</span>
+			</button>
+		</form>
+
+		<div class="base-modal__inner">
+			<section class="base-modal__content callback-order">
+				<form class="base-modal__close-button-wrapper" method="dialog">
+					<button class="base-modal__close-button" type="submit">
+						<span class="visually-hidden">
+							Кнопка для закрывания окна для комментария
+						</span>
+
+						<svg class="base-modal__close-button-icon" width="44" height="44">
+							<use xlink:href="./assets/images/icons/sprite-icons.svg#close-circle-icon">
+							</use>
+						</svg>
+					</button>
+				</form>
+
+				<h3 class="visually-hidden">Комментарий к записи блога Инны Чаплиной</h3>
+
+				<div class="callback-order__image-wrapper image-slot preloader-block">
+					<img class="callback-order__image" src="./assets/images/modals/comment-form-bg.webp" width="550" height="750"
+						alt="" aria-hidden="true">
+				</div>
+
+				<div class="callback-order__action">
+					<form class="callback-order__form custom-form" data-ajax-form data-success-modal="succSubmitModal"
+						data-error-modal="errorSubmitModal">
+						<span>
+							<label for="userName">Ваше Имя*</label>
+
+							<input id="userName" name="name" placeholder="Олег Иванов" required>
+						</span>
+
+						<span>
+							<label for="userEmail">Ваш email*</label>
+
+							<input id="userEmail" type="email" name="number" placeholder="email@gmail.com" autocomplete="email"
+								required>
+						</span>
+
+						<span>
+							<label for="userComment">Ваш комментарий*</label>
+
+							<textarea id="userComment" name="note" placeholder="Текст комментария" required></textarea>
+						</span>
+
+						<span>
+							<label>
+								<input type="checkbox" required>
+
+								<span>Согласен(на) с
+									<a href="page-privacy-policy.html">политикой</a>
+									конфиденциальности
+								</span>
+
+							</label>
+						</span>
+
+						<button class="custom-form__button button preloader-block preloader-block--xs" type="submit"
+							title="Оставить комментарий">
+							Опубликовать
+						</button>
+					</form>
+				</div>
+			</section>
+		</div>
+	</dialog>
 
 	<script type="module" src="assets/js/main.js"></script>
 </body>

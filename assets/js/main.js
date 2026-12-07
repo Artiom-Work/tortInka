@@ -5,12 +5,16 @@
 // new ExpandableContentCollection()
 import { showInlineLoader, hideInlineLoader } from './inline-preloader.js';
 import { initWelcomeBlock } from './welcome-block.js';
+import { initCommentForm } from './blog-comment-form.js';
+import { initBlogLoadMore } from './blog-load-more-button.js';
 import { initFadeIn } from './fade-in.js';
 import InputMaskCollection from './InputMask.js';
 
 new InputMaskCollection();
 initFadeIn();
 initWelcomeBlock();
+initCommentForm();
+initBlogLoadMore();
 
 document.querySelectorAll('.image-slot').forEach((slot) => {
 	const img = slot.querySelector('img');

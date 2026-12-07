@@ -21,8 +21,11 @@ function tortinka_preloader_critical_css() {
 				overflow: hidden;
 				height: 100%;
 			}
-			body.woocommerce-page svg.loader__trace-svg,
-			body.woocommerce-page .loader__sheen{
+			body.woocommerce-page svg.loader__trace-svg {
+				top: -0.25rem !important;
+			}
+			body.woocommerce-page .preloader svg.loader__trace-svg,
+			body.woocommerce-page .preloader .loader__sheen {
 				top: -2.25rem !important;
 			}
 
@@ -125,7 +128,7 @@ function tortinka_preloader_critical_css() {
 			}
 
 			.loader__trace-svg--sm {
-				top: -0.3125rem;
+				top: -0.3125rem !important;
 				left: 0;
 			}
 
@@ -253,27 +256,40 @@ add_action('wp_footer', 'tortinka_preloader_hide_script', 5);
 function tortinka_preloader_hide_script() {
     ?>
 		<script>
-		document.addEventListener('DOMContentLoaded', function () {
+			document.addEventListener('DOMContentLoaded', function () {
 				var preloader = document.querySelector('[data-preloader]');
-				if (!preloader) {
-            // Прелоудера нет на странице — сразу сообщаем остальным скриптам,
-            // что "загрузка завершена", чтобы welcome-блок не ждал вечно
-            document.dispatchEvent(new CustomEvent('preloader:hidden'));
-            return;
-        }
 
-				function hide() {
-						preloader.classList.add('is-hidden');
-						document.documentElement.classList.remove('is-loading');
-						document.dispatchEvent(new CustomEvent('preloader:hidden'));
-						setTimeout(function () {
-								preloader.remove();
-						}, 400);
+				if (!preloader) {
+							// Прелоудера нет на странице — сразу сообщаем остальным скриптам,
+							// что "загрузка завершена", чтобы welcome-блок не ждал вечно
+					document.dispatchEvent(new CustomEvent('preloader:hidden'));
+					return;
 				}
 
-				window.addEventListener('load', hide);
-				setTimeout(hide, 8000);
-		});
+				function hide() {
+					preloader.classList.add('is-hidden');
+					document.documentElement.classList.remove('is-loading');
+					document.dispatchEvent(new CustomEvent('preloader:hidden'));
+					setTimeout(function () {
+							preloader.remove();
+					}, 400);
+				}
+
+					window.addEventListener('load', hide);
+					setTimeout(hide, 8000);
+			});
+
+			document.addEventListener('preloader:hidden', function () {
+				if (!location.hash) return;
+
+				const target = document.querySelector(location.hash);
+				if (target) {
+					// небольшая задержка — даём картинкам/parallax чуть устаканиться
+					requestAnimationFrame(function () {
+						target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+					});
+				}
+			});
 		</script>
     <?php
 }
@@ -290,9 +306,11 @@ add_action( 'wp_enqueue_scripts', function() {
 		wp_enqueue_script( 'favotites-swiper-init', get_template_directory_uri() . '/assets/js/favorites-slider.js', array( 'swiper-js' ), null, true );
 
 		wp_enqueue_script( 'main', get_template_directory_uri() . '/assets/js/main.js', array(), null, true );
-		/* Для передачи URL а PHP формате в js файл ( на прямую нельзя ). Подходит ко многим вариантам , но в моём случае путь нужен в в модуле inline-preloader.js для шаблонизатора. Создаётся глобальная переменная ...*/
-		wp_localize_script( 'main', 'themeSettings', array('templateUrl' => get_template_directory_uri(),) );
-
+		/* Для передачи URL а PHP формате в js файл ( на прямую нельзя ). Подходит ко многим вариантам , но в моём случае путь нужен в модуле inline-preloader.js для шаблонизатора. Создаётся глобальная переменная ...*/
+		wp_localize_script( 'main', 'themeSettings', [
+			'templateUrl' => get_template_directory_uri(),
+			'ajaxUrl'     => admin_url( 'admin-ajax.php' ),
+		] );
 });
 
 /* Добавляет тип module для скриптов при его рендеренге */
@@ -357,22 +375,70 @@ function tortinka_send_to_telegram($contact_form) {
 
     $data = $submission->get_posted_data();
 
-    $name  = sanitize_text_field($data['your-name'] ?? 'Не указано');
-    $phone = sanitize_text_field($data['your-phone'] ?? 'Не указан');
-    $note  = sanitize_textarea_field($data['your-note'] ?? '—');
+    $name     = sanitize_text_field($data['your-name'] ?? 'Не указано');
+    $phone    = sanitize_text_field($data['your-phone'] ?? 'Не указан');
+    $note     = sanitize_textarea_field($data['your-note'] ?? '—');
+    $product  = sanitize_text_field($data['product-name'] ?? '');
+    $quantity = sanitize_text_field($data['product-quantity'] ?? '');
 
     $message = "🎂 Новая заявка с сайта tortInka\n\n";
     $message .= "👤 Имя: {$name}\n";
     $message .= "📞 Телефон: {$phone}\n";
+
+    if ($product !== '') {
+        $message .= "🍰 Изделие: {$product}";
+        if ($quantity !== '') {
+            $message .= " (кол-во: {$quantity})";
+        }
+        $message .= "\n";
+    }
+
     $message .= "📝 Пожелания: {$note}";
 
-    wp_remote_post("https://api.telegram.org/bot" . TORTINKA_TG_BOT_TOKEN . "/sendMessage", [
-        'timeout' => 10,
-        'body' => [
-            'chat_id' => TORTINKA_TG_CHAT_ID,
-            'text'    => $message,
-        ],
-    ]);
+		$bot_token = TORTINKA_TG_BOT_TOKEN;
+    $chat_id   = TORTINKA_TG_CHAT_ID;
+
+    $image_path = get_template_directory() . '/assets/images/tg-message.jpg';
+    if ( ! file_exists( $image_path ) ) {
+        $image_path = get_template_directory() . '/assets/images/tg-message.webp';
+    }
+
+    if ( file_exists( $image_path ) ) {
+        $url = "https://api.telegram.org/bot{$bot_token}/sendPhoto";
+
+        $ch = curl_init();
+        curl_setopt_array($ch, [
+            CURLOPT_URL            => $url,
+            CURLOPT_POST           => true,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_POSTFIELDS     => [
+                'chat_id'    => $chat_id,
+                'photo'      => new CURLFile( $image_path ),
+                'caption'    => $message,
+            ],
+        ]);
+
+        $result = curl_exec($ch);
+        
+        if ( $result === false ) {
+            error_log( 'Telegram sendPhoto cURL error: ' . curl_error( $ch ) );
+        } else {
+            $response = json_decode( $result, true );
+            if ( empty( $response['ok'] ) ) {
+                error_log( 'Telegram API error: ' . $result );
+            }
+        }
+        curl_close($ch);
+
+    } else {
+        wp_remote_post("https://api.telegram.org/bot{$bot_token}/sendMessage", [
+            'timeout' => 10,
+            'body'    => [
+                'chat_id' => $chat_id,
+                'text'    => $message,
+            ],
+        ]);
+    }
 }
 
 /* Фильтр для добавления атрибута imask в поле ввода номера телефона */
@@ -385,6 +451,37 @@ add_filter('wpcf7_form_elements', function ($content) {
     return $content;
 });
 
+/* === Комментарии к записям блога (AJAX) === */
+/* 2 хука для пользователей: не авторизованных и вошедших */
+add_action( 'wp_ajax_nopriv_tortinka_post_comment', 'tortinka_ajax_post_comment' );
+add_action( 'wp_ajax_tortinka_post_comment', 'tortinka_ajax_post_comment' );
+
+function tortinka_ajax_post_comment() {
+	// Ловушка для ботов: человек это поле не видит и не заполняет
+	if ( ! empty( $_POST['hp_website'] ) ) {
+		wp_send_json_success();
+	}
+
+	$post_id = absint( $_POST['comment_post_ID'] ?? 0 );
+	if ( ! $post_id || 'post' !== get_post_type( $post_id ) ) {
+		wp_send_json_error( [ 'message' => 'Запись не найдена.' ], 400 );
+	}
+
+	if ( empty( $_POST['privacy_consent'] ) ) {
+		wp_send_json_error( [ 'message' => 'Нужно согласие с политикой.' ], 400 );
+	}
+
+	$comment = wp_handle_comment_submission( wp_unslash( $_POST ) );
+
+	if ( is_wp_error( $comment ) ) {
+		wp_send_json_error( [ 'message' => wp_strip_all_tags( $comment->get_error_message() ) ], 400 );
+	}
+
+	// Метка: откуда комментарий
+	update_comment_meta( $comment->comment_ID, 'comment_source', 'blog' );
+	wp_send_json_success( [ 'approved' => '1' === $comment->comment_approved ] );
+}
+
 /* wooCommerse */
 add_action('after_setup_theme', function () {
     add_theme_support('woocommerce');
@@ -393,13 +490,6 @@ add_action('after_setup_theme', function () {
 remove_action('woocommerce_before_main_content', 'woocommerce_output_content_wrapper', 10);
 remove_action('woocommerce_after_main_content', 'woocommerce_output_content_wrapper_end', 10);
 
-add_action('woocommerce_before_main_content', function () {
-    echo '<main class="shop-page"><div class="container shop-page__inner">';
-}, 10);
-
-add_action('woocommerce_after_main_content', function () {
-    echo '</div></main>';
-}, 10);
 /* Двухколоночная сетка для блока товаров на странице shop */
 add_action('woocommerce_before_shop_loop', function () {
     echo '<div class="shop-page__layout">';
@@ -429,78 +519,58 @@ add_action('widgets_init', function () {
 
 /* Отключаем дефолтный WooCommerce-сайдбар — у нас свои фильтры, а не встроенный sidebar.php темы */
 remove_action('woocommerce_sidebar', 'woocommerce_get_sidebar');
-?>
 
-<!--
- 1. Правильный хук для разметки — wp_body_open, а не что-то "самое раннее"
-Дело не в том, чтобы искать хук "раньше всех" — а в том, чтобы использовать правильный по назначению хук. С WordPress 5.2 специально под эту задачу существует wp_body_open — он вызывается ровно сразу после открывающего тега <body>, до вообще любой другой разметки темы (шапки, меню, контента). -->
+/* === ACF === */
+/* Функция для вызова ACF полей со страницы настроек админки  */
+function get_settings_page_id() {
+    static $settings_id = null; // "static" запоминает значение между вызовами функции
 
-<!-- Важное условие: это сработает, только если header.php темы реально содержит вызов wp_body_open(); сразу после <body ...>. Все современные темы на _s/underscores его уже имеют, но если пишете тему с нуля — проверь сам файл:
+    if ( $settings_id === null ) {
+        $settings_page = get_page_by_path('settings-site-page');
+        $settings_id = $settings_page ? $settings_page->ID : 0;
+    }
 
-	<body <?php body_class(); ?>>
-<?php wp_body_open(); ?>	
-
-Если этого вызова нет — хук wp_body_open вообще никогда не сработает, сколько ни вешай на него функций. Это первое, что нужно проверить.
-Про приоритет 5 — я поставил его пониже стандартного 10 специально: некоторые плагины (Google Tag Manager, аналитика) тоже вешают свой вывод (например, <noscript> с iframe) на этот же хук. Приоритет 5 гарантирует, что твоя разметка выведется раньше их вставок — прелоудер физически будет первым пикселем страницы.
--->
-
-<!-- 
-2. Критический CSS — инлайн в <head>, не через enqueue
-Обычный wp_enqueue_style() подключает файл асинхронно относительно рендеринга и может подгрузиться позже, чем нужно (особенно если файл большой или объединён со всей остальной стилевой таблицей темы). Чтобы прелоудер точно не "мигнул" без стилей, его CSS нужно вставить прямо тегом <style> в <head>, максимально рано:
-Приоритет 1 у wp_head — чтобы этот <style> оказался в <head> раньше, чем WordPress начнёт выводить остальные стили/скрипты через свою обычную очередь.
-Дальше основной SCSS-файл темы (с уже готовыми стилями .loader, .loader__trace и т.д. — тем самым, что мы писали весь этот диалог) продолжает грузиться как обычно через wp_enqueue_style(). Дублирование правил прелоудера в двух местах (инлайн критический CSS + основной файл) — это осознанный компромисс: инлайн-копия нужна только для первого мгновенного рендера, а полноценный файл продолжает управлять всем остальным сайтом.
--->
-<!-- 
-3. JS для скрытия — тоже инлайн, с фолбэком по таймауту
-	Почему window.addEventListener('load'), а не DOMContentLoaded: load срабатывает, когда полностью догрузились вообще все ресурсы (картинки, шрифты, iframe) — именно то состояние, когда сайт реально готов показаться пользователю без "прыжков" контента. DOMContentLoaded сработает раньше — ещё до подгрузки картинок, и прелоудер спрячется преждевременно.
-Таймаут-фолбэк на 8 секунд — обязательная деталь именно под сценарий "плохой интернет/связь с сервером": если что-то подвиснет (например, медленный сторонний скрипт аналитики блокирует load), пользователь не должен видеть вечный прелоудер — таймаут принудительно его уберёт, даже если событие load так и не пришло.
-Про "переходы между страницами"
-Если сайт — обычный многостраничный WordPress (не SPA с AJAX-навигацией через history.pushState), то каждый переход между страницами — это полная перезагрузка документа браузером. В этом случае ничего специально настраивать для "переходов" не нужно: wp_body_open отработает заново на каждой странице сама собой, прелоудер будет появляться на каждом переходе автоматически — это встроенное поведение обычной браузерной навигации, а не что-то, что нужно программировать отдельно.
-Если же в проекте позже появится AJAX-навигация (Barba.js, вручную написанный роутинг через fetch) — это отдельная и существенно более сложная задача (нужно управлять появлением/скрытием прелоудера вручную при каждом AJAX-переходе, кэшировать состояние и т.д.), дай знать, если это актуально — разберём отдельно, в этот ответ такое не заложено.
-
-PS. Cloud
--->
-
-<!-- 
-Не рабочая версия хука для отправки сообщения в  TG бот с изображением  
-add_action('wpcf7_before_send_mail', 'tortinka_send_to_telegram');
-
-function tortinka_send_to_telegram($contact_form) {
-    $submission = WPCF7_Submission::get_instance();
-    if (!$submission) return;
-
-    $data = $submission->get_posted_data();
-
-    $name  = sanitize_text_field($data['your-name'] ?? 'Не указано');
-    $phone = sanitize_text_field($data['your-phone'] ?? 'Не указан');
-    $note  = sanitize_textarea_field($data['your-note'] ?? '—');
-
-    $caption = "🎂 <b>Новая заявка с сайта tortInka</b>\n\n";
-    $caption .= "👤 <b>Имя:</b> {$name}\n";
-    $caption .= "📞 <b>Телефон:</b> {$phone}\n";
-    $caption .= "📝 <b>Пожелания:</b> {$note}";
-
-    $image_url = get_template_directory_uri() . '/assets/images/tg-message.png';
-
-    $response = wp_remote_post("https://api.telegram.org/bot" . TORTINKA_TG_BOT_TOKEN . "/sendPhoto", [
-        'timeout' => 15,
-        'body' => [
-            'chat_id'    => TORTINKA_TG_CHAT_ID,
-            'photo'      => $image_url, 
-            'caption'    => $caption,
-            'parse_mode' => 'HTML',
-        ],
-    ]);
-
-		if (is_wp_error($response)) {
-				error_log('Telegram sendPhoto NETWORK ERROR: ' . $response->get_error_message());
-		} else {
-				$code = wp_remote_retrieve_response_code($response);
-				$body = wp_remote_retrieve_body($response);
-				if ($code !== 200) {
-						error_log("Telegram sendPhoto API ERROR ({$code}): {$body}");
-				}
-		}
+    return $settings_id;
 }
 
--->
+/**
+ * Собирает пункты меню из ACF-группы с нумерованными подгруппами в массив.
+ * Ожидает такие имена: {группа}_item_{N}, {группа}_item_link_{N}, {группа}_item_link_text_{N}.
+ * Пункты с пустой ссылкой или текстом пропускаются.
+ * Вызов фунции в файле header.php
+ */
+function get_acf_nav_items( $group, $max ) {
+	$data  = get_field( $group, get_settings_page_id() );
+	$items = [];
+
+	for ( $i = 1; $i <= $max; $i++ ) {
+		$item = $data[ $group . '_item_' . $i ] ?? [];
+		$url  = $item[ $group . '_item_link_' . $i ] ?? '';
+		$text = $item[ $group . '_item_link_text_' . $i ] ?? '';
+
+		if ( $url && $text ) {
+			$items[] = [ 'url' => $url, 'text' => $text ];
+		}
+	}
+
+	return $items;
+}
+
+/* === Plugin PODs. === */
+/**
+ * Достаёт обычный текст из значения поля Pods.
+ *
+ * pods_field() у нас возвращает значение не строкой, а массивом. Так бывает даже у простых текстовых полей. Нужна именно строка. Функция возвращает строку, строку из массива и если строку получить нельзя (null, false, объект), возвращает пустую строку.
+ *
+ * Важно: если в массиве несколько значений, вернётся только первое.
+ * Безопасный вывод (esc_html и т.п.) функция НЕ делает, это нужно делать при выводе.
+ *
+ * Пример: echo esc_html( theme_first_value( pods_field( 'how_works_step_name' ) ) );
+ */
+function theme_first_value( $value ) {
+	while ( is_array( $value ) ) {
+		$value = reset( $value );
+	}
+	return is_scalar( $value ) ? (string) $value : '';
+}
+?>

@@ -55,7 +55,10 @@
     }
 
     &-summary {
-      font-size: ren(18);
+      @include flex-center;
+      @include fluid-text(20, 18);
+
+      min-height: rem(40);
       line-height: 1;
       font-weight: 400;
       margin-bottom: rem(10);
@@ -109,6 +112,10 @@
       li:nth-child(even) {
         align-self: self-end;
       }
+
+      li:nth-child(n + 5) {
+        display: none;
+      }
     }
   }
 }
@@ -117,7 +124,7 @@
   .favorites {
     &__slider {
       ul {
-        min-height: rem(530);
+        min-height: rem(540);
       }
     }
   }

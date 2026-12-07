@@ -1,4 +1,5 @@
 @use "../healpers" as *;
+@use "../../styles/base/utils" as *;
 /* ==== Section contacts ==== */
 #contacts-title {
   scroll-margin-top: var(--header-height);
@@ -65,6 +66,7 @@
 
       box-shadow: var(--box-shadow-dark-blur);
       border-radius: 50%;
+      overflow: hidden;
     }
   }
 

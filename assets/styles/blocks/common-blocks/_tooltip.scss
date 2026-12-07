@@ -1,0 +1,82 @@
+@use "../../healpers" as *;
+@use "../../../styles/base/utils" as *;
+/* ==== tooltip styles ==== */
+.tooltip {
+  position: relative;
+  display: inline-block;
+  vertical-align: text-bottom;
+
+  &__trigger {
+    @include reset-button;
+
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    cursor: pointer;
+    fill: var(--color-accent-third-bright);
+
+    &::before {
+      @include abs-center;
+      @include square(rem(44));
+
+      content: "";
+    }
+    &:focus-visible {
+      outline: rem(2) solid currentColor;
+      outline-offset: rem(3);
+    }
+  }
+
+  &__content {
+    @extend .coffee-bg;
+
+    position: absolute;
+    bottom: calc(100% + 0.5rem);
+    left: 50%;
+    translate: -50% 0;
+    z-index: 2;
+    width: max-content;
+    max-width: min(20rem, calc(100vw - 2rem));
+    padding: rem(10) rem(25);
+    border-radius: var(--border-radius-medium);
+    box-shadow: var(--box-shadow-light);
+    color: var(--color-gray-light);
+    text-shadow: var(--accent-text-shadow);
+    font-family: var(--font-family);
+    letter-spacing: 0.08em;
+    font-size: rem(16);
+    line-height: 1.4;
+    text-align: center;
+    visibility: hidden;
+    opacity: 0;
+    transition-duration: var(--transition-duration);
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 100% 0 -0.5rem;
+    }
+  }
+
+  @include hover {
+    .tooltip__content {
+      visibility: visible;
+      opacity: 1;
+    }
+  }
+
+  &:focus-within .tooltip__content {
+    visibility: visible;
+    opacity: 1;
+  }
+}
+
+@include mobile-medium-media {
+  .tooltip {
+    &__content {
+      max-width: min(10rem, calc(100vw - 2rem));
+      padding: rem(10) rem(10);
+      font-size: rem(14);
+    }
+  }
+}

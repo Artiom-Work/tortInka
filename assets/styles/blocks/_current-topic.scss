@@ -1,15 +1,26 @@
 @use "../healpers" as *;
+@use "../../styles/base/utils" as *;
+
 /* ==== Section current-topic ==== */
 .current-topic {
-  @include flex-center;
-
   padding-block: fluid(120, 60);
   padding-inline: fluid(120, 10);
-  gap: rem(50);
+
+  &:has(.current-topic__reviews) {
+    .current-topic__post {
+      grid-template-columns: auto auto;
+      grid-template-areas:
+        "image header"
+        "image text"
+        "image action"
+        "reviews reviews";
+    }
+  }
 
   &__image {
     width: inherit;
     height: inherit;
+    object-fit: cover;
 
     &-wrapper {
       @include square(rem(450));
@@ -17,12 +28,24 @@
       flex-shrink: 0;
       box-shadow: var(--box-shadow-light-blur);
       border-radius: 50%;
+      overflow: hidden;
+      grid-area: image;
+      align-self: center;
     }
   }
 
-  &__body {
-    display: flex;
-    flex-direction: column;
+  &__post {
+    display: grid;
+    column-gap: rem(50);
+    grid-template-columns: auto auto;
+    grid-template-areas:
+      "image header"
+      "image text"
+      "image action";
+  }
+
+  &__header {
+    grid-area: header;
   }
 
   &__title {
@@ -30,12 +53,15 @@
     text-shadow: var(--accent-text-shadow-medium);
     font-weight: 700;
     text-align: center;
+    line-height: 1.5;
     margin-bottom: rem(30);
+    width: 100%;
   }
 
   &__text {
     margin-bottom: rem(20);
     text-shadow: var(--accent-text-shadow-medium);
+    grid-area: text;
 
     &-author {
       @include fluid-text(46, 36);
@@ -50,29 +76,51 @@
   }
 
   &__link {
-    text-decoration: underline;
+    text-decoration: underline !important;
+
+    svg {
+      fill: var(--color-accent-secondary);
+      animation: bounce-x 2.5s ease-in-out infinite;
+      will-change: transform;
+    }
 
     @include hover {
       filter: brightness(160%);
     }
   }
+
+  &__action {
+    grid-area: action;
+  }
+
+  &__reviews {
+    grid-area: reviews;
+  }
 }
 
-@include laptop-media {
+@include tablet-media {
   .current-topic {
+    display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 0;
 
-    &__image-wrapper {
-      margin-bottom: rem(40);
+    &__image-wrapper,
+    &__action {
+      margin-bottom: rem(20);
     }
 
-    &__body {
+    &__post {
       display: contents;
     }
 
-    &__title {
+    &__header {
       order: -1;
+      margin-bottom: rem(20);
+    }
+
+    &__title {
+      margin-bottom: 0;
     }
   }
 }
@@ -98,6 +146,12 @@
     &__image-wrapper {
       @include square(rem(300));
     }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .current-topic__link svg {
+    animation: none;
   }
 }
 /* ==================================== */

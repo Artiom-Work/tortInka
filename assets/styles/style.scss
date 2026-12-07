@@ -11,6 +11,7 @@
 @use "./blocks/common-blocks/logo";
 @use "./blocks/common-blocks/parallax-bg";
 @use "./blocks/common-blocks/buttons";
+@use "./blocks/common-blocks/tooltip";
 @use "./blocks/common-blocks/contacts-link";
 @use "./blocks/common-blocks/custom-form";
 @use "./blocks/common-blocks/base-modal";
@@ -23,6 +24,7 @@
 @use "./blocks/favorites";
 @use "./blocks/how-works";
 @use "./blocks/story";
+@use "./blocks/blog";
 @use "./blocks/current-topic";
 @use "./blocks/contacts";
 @use "./blocks/faq";

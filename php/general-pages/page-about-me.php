@@ -11,38 +11,46 @@
 		<h1 class="visually-hidden">Инна Чаплина. Обо мне на сайте tortInka</h1>
 
 		<div class="parallax-bg parallax-bg--main"
-				style="background: url('<?php echo get_template_directory_uri(); ?>/assets/images/about-me/about-paralax-static-bg.webp') no-repeat top center / cover;">
+				style="background: url('<?php echo esc_url( get_field('about_me_hero_bg_image_main' , get_settings_page_id())); ?>') no-repeat top center / cover;">
 		</div>
 
 		<div class="parallax-bg parallax-bg--secondary"
-				style="background: url('<?php echo get_template_directory_uri(); ?>/assets/images/hero/hero-background-image.webp') no-repeat top center / cover;">
+				style="background: url('<?php echo esc_url( get_field('about_me_hero_bg_image_paralax' , get_settings_page_id())); ?>') no-repeat top center / cover;">
 		</div>
 
 		<div class="container">
 			<figure class="hero__image hero__image--about-page">
-				<img class="hero__image hero__image--about-page" src="<?php echo get_template_directory_uri(); ?>/assets/images/about-me/about-me-main.webp" width="500"
-						height="650" alt="Инна Чаплина">
+				<?php $hero_about_img_id = get_field('about_me_page_hero_main_image', get_settings_page_id()); ?>
+
+				<img class="hero__image hero__image--about-page" src="<?php echo esc_url( wp_get_attachment_image_url( $hero_about_img_id, 'full' ) ); ?>" width="500"
+						height="650" alt="<?php echo esc_attr( get_post_meta( $hero_about_img_id, '_wp_attachment_image_alt', true ) ?: 'Инна Чаплина' ); ?>">
 			</figure>
 			
 			<div class="hero__body">
 				<h2 class="hero__title hero__title--about-page h1" id="hero-title">
-					<span class="hero__title-note">Домашний кондитер</span>
-						Добро пожаловать в&nbsp;мир, где рождается вдохновение
+					<span class="hero__title-note">
+						<?php the_field('about_me_page_hero_title_note' , get_settings_page_id()); ?>
+					</span>
+
+					<?php the_field('about_me_page_hero_title' , get_settings_page_id()); ?>
 				</h2>
 
 				<div class="hero__text hero__text--about-page">
-					<p>На&nbsp;этой странице&nbsp;&mdash; всё, что я&nbsp;люблю в&nbsp;своём деле. И&nbsp;немного того, что
-							делает меня той, кто я&nbsp;есть.</p>
+					<p>
+						<?php the_field('about_me_page_hero_text' , get_settings_page_id()); ?>
+					</p>
 				</div>
 
 				<div class="hero__subtitle hero__subtitle--about-page">
-					<p>С любовью, Инна&nbsp;Чаплина...</p>
+					<p>
+						<?php the_field('about_me_page_hero_special_text' , get_settings_page_id()); ?>
+					</p>
 				</div>
 			</div>
 		</div>
 	</section>
 
-	<section class="story container">
+	<section class="story container" aria-labelledby="story-title">
 		<div class="parallax-bg parallax-bg--main"
 				style="background: url('<?php echo get_template_directory_uri(); ?>/assets/images/about-me/about-me-story-bg-main.webp') no-repeat top center / cover;">
 		</div>
@@ -59,7 +67,8 @@
 		<ul class="story__list">
 			<li>
 				<article class="story__chapter">
-					<h3 class="story__title fade-in" data-delay="400">
+					<h3 class="story__title fade-in" id="story-title" data-delay="400">
+						<!-- При формировании циклом PODs записей обратить внимание что в первом li в заголовке должен быть id как якорь для возможности ссылаться на блок -->
 							Профессия&nbsp;&mdash; кондитер
 					</h3>
 
@@ -242,6 +251,155 @@
 			</li>
 		</ul>
 	</section>
+
+	<section class="blog container" aria-labelledby="blog-title">
+		<?php
+			$blog_query = new WP_Query( [
+				'post_type'           => 'post',
+				'posts_per_page'      => -1,
+				'ignore_sticky_posts' => true,
+				'orderby'             => 'date',
+				'order'               => 'DESC',
+				'no_found_rows'       => true,
+			] );
+		?>
+
+		<h2 class="blog__title h2" id="blog-title">
+			<span class="fade-in" data-delay="400">
+				 <?php echo esc_html( get_field( 'blog_heading', get_settings_page_id() ) ); ?>
+			</span>
+		</h2>
+
+		<?php if ( $blog_query->have_posts() ) : ?>
+			<ul class="blog__list" data-js-blog-list>
+				<?php while ( $blog_query->have_posts() ) : $blog_query->the_post(); ?>
+
+					<li <?php echo $blog_query->current_post >= 3 ? ' class="hidden"' : ''; ?>>
+						<section class="current-topic fade-in" data-delay="400">
+							<h3 class="visually-hidden">
+								<span>Запись из блога Инны Чаплиной на сайте tortInka от </span>
+
+								<time datetime="<?php echo esc_attr( get_the_date( 'Y-m-d' ) ); ?>">
+									<?php echo esc_html( get_the_date( 'd.m.Y' ) ); ?>
+								</time>
+							</h3>
+
+							<article class="current-topic__post">
+								<header class="current-topic__header fade-in" data-delay="400">
+									<h4 class="current-topic__title">
+										<span class="visually-hidden">Запись из блога Инны Чаплиной на сайте tortInka от</span>
+
+										<time datetime="<?php echo esc_attr( get_the_date( 'Y-m-d' ) ); ?>">
+											<?php echo esc_html( get_the_date( 'd.m.Y' ) ); ?>
+										</time>
+
+										<?php if ( get_the_title() ) : ?>
+											<span class="tooltip">
+												<button class="tooltip__trigger" type="button" aria-describedby="topic-tooltip-<?php the_ID(); ?>">
+													<svg width="18" height="18" aria-hidden="true" focusable="false">
+														<use xlink:href="<?php echo get_template_directory_uri(); ?>/assets/images/icons/sprite-icons.svg#info-icon"></use>
+													</svg>
+
+													<span class="visually-hidden">Заголовок записи</span>
+												</button>
+
+												<span class="tooltip__content" role="tooltip" id="topic-tooltip-<?php the_ID(); ?>">
+													<?php echo esc_html( get_the_title() ); ?>
+												</span>
+											</span>
+										<?php endif; ?>
+									</h4>
+								</header>
+
+								<?php if ( has_post_thumbnail() ) : ?>
+									<figure class="current-topic__image-wrapper image-slot preloader-block fade-in" data-delay="600">
+										<?php the_post_thumbnail( 'large', [
+											'class'   => 'current-topic__image',
+											'loading' => 'lazy',
+											'width'   => 450,
+											'height'  => 450,
+										] ); ?>
+									</figure>
+								<?php endif; ?>
+
+								<div class="current-topic__text fade-in" data-delay="400">
+									<?php the_content(); ?>
+
+									<?php $topic_signature = has_excerpt() ? get_the_excerpt() : 'Таинственный незнакомец...'; ?>
+
+									<p class="current-topic__text-author fade-in" data-delay="700">
+										<?php echo esc_html( $topic_signature ); ?>
+									</p>
+								</div>
+
+								<?php if ( comments_open() ) : ?>
+									<div class="current-topic__action fade-in" data-delay="400">
+										<button class="button coffee-bg" type="button" title="Оставить комментарий"
+											data-open-modal="commentModal" data-post-id="<?php the_ID(); ?>">
+											Оставить комментарий
+										</button>
+									</div>
+								<?php endif; ?>
+
+								<?php
+								$post_comments = get_comments( [
+									'post_id' => get_the_ID(),
+									'status'  => 'approve',
+									'order'   => 'ASC',
+								] );
+								?>
+
+								<?php if ( $post_comments ) : ?>
+									<section class="current-topic__reviews fade-in" data-delay="400">
+										<h5 class="visually-hidden">Комментарии к записи</h5>
+
+										<ul class="reviews-list">
+											<?php foreach ( $post_comments as $c ) : ?>
+												<li class="reviews-list__item fade-in" data-delay="400">
+													<figure>
+														<blockquote class="reviews-list__text">
+															<p>
+																<?php echo nl2br( esc_html( $c->comment_content ) ); ?>
+															</p>
+														</blockquote>
+
+														<figcaption class="reviews-list__author">
+															<cite>
+																<?php echo esc_html( $c->comment_author ); ?>
+															</cite>&nbsp;&mdash;&nbsp;
+															<time datetime="<?php echo esc_attr( get_comment_date( 'Y-m-d', $c ) ); ?>" class="reviews-list__date">
+																<?php echo esc_html( get_comment_date( 'd.m.Y', $c ) ); ?>
+															</time>
+														</figcaption>
+													</figure>
+												</li>
+											<?php endforeach; ?>
+										</ul>
+									</section>
+								<?php endif; ?>
+							</article>
+						</section>
+					</li>
+
+				<?php endwhile; ?>
+			</ul>
+
+			<?php if ( $blog_query->post_count > 3 ) : ?>
+				<button class="blog__add-button" type="button" data-js-blog-more data-step="3">
+					<span>Читать больше записей</span>
+
+					<svg width="40" height="40" aria-hidden="true" focusable="false">
+						<use xlink:href="<?php echo get_template_directory_uri(); ?>/assets/images/icons/sprite-icons.svg#down-arrow"></use>
+					</svg>
+				</button>
+			<?php endif; ?>
+
+			<?php wp_reset_postdata(); ?>
+		<?php else : ?>
+			<p>Записей пока нет.</p>
+		<?php endif; ?>
+	</section>
+	
 </main>
 
 <?php get_footer(); ?>

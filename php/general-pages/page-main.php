@@ -10,403 +10,351 @@
 			<h1 class="visually-hidden">Торты на заказ в Гомеле</h1>
 
 			<div class="parallax-bg parallax-bg--main"
-				style="background: url('<?php echo get_template_directory_uri(); ?>/assets/images/hero/hero-background-image-2.webp') no-repeat top center / cover;">
+				style="background: url(<?php echo esc_url( get_field('home_page_hero_bg_image_main' , get_settings_page_id())); ?>) no-repeat top center / cover;">
 			</div>
 
 			<div class="parallax-bg parallax-bg--secondary"
-				style="background: url('<?php echo get_template_directory_uri(); ?>/assets/images/hero/hero-background-image.webp') no-repeat top center / cover;">
+				style="background: url(<?php echo esc_url( get_field('home_page_hero_bg_image_paralax' , get_settings_page_id())); ?>) no-repeat top center / cover;">
 			</div>
 
 			<div class="container">
 				<div class="hero__body">
-					<h2 class="hero__title h1" id="hero-title">Гармония вкуса и&nbsp;особенность каждой детали...</h2>
+					<h2 class="hero__title h1" id="hero-title">
+						<?php the_field('home_page_hero_title' , get_settings_page_id()); ?>
+					</h2>
 
 					<div class="hero__subtitle">
-						<p>Сделано с&nbsp;любовью</p>
+						<p>
+							<?php the_field('home_page_hero_subtitle' , get_settings_page_id()); ?>
+						</p>
 					</div>
 
 					<button class="hero__button button" type="button" title="Заказать" data-open-modal="callBackModal">
-						Попробовать
+						<?php the_field('home_page_hero_button_text' , get_settings_page_id()); ?>
 					</button>
 				</div>
 
-				<img class="hero__image" src="<?php echo get_template_directory_uri(); ?>/assets/images/hero/hero-main-image.webp" width="345" height="300"
-					alt="Детский торт">
+				<figure class="hero__image">
+					<?php $hero_img_id = get_field('home_page_hero_main_image', get_settings_page_id()); ?>
+
+					<img src="<?php echo esc_url( wp_get_attachment_image_url( $hero_img_id, 'full' ) ); ?>"  width="345" height="300" alt="<?php echo esc_attr( get_post_meta( $hero_img_id, '_wp_attachment_image_alt', true ) ?: 'Изделие от Инны Чаплиной' ); ?>">
+				</figure>
 			</div>
 		</section>
 
 		<section class="favorites fade-in" aria-labelledby="favorites-title">
 			<h2 class="favorites__title h3 fade-in" data-delay="200" id="favorites-title">
-				Что любят больше
+				<?php the_field('favorites_section_title' , get_settings_page_id()); ?>
 			</h2>
 
-			<div class="container fade-in" data-delay="400">
-				<div class="favorites__slider">
-					<ul class="swiper-wrapper">
-						<li class="swiper-slide">
-							<article class="favorites__card coffee-bg">
-								<figure class="favorites__card-image-wrapper image-slot">
-									<a href="<?php echo get_template_directory_uri(); ?>/assets/images/products/favorite-cake-1.webp" target="_blank">
-										<img class="favorites__card-image" src="<?php echo get_template_directory_uri(); ?>/assets/images/products/favorite-cake-1.webp" width="280"
-											height="280" alt="Торт для мальчиков" loading="lazy">
-									</a>
-								</figure>
+   		<?php
+				$popular_query = new WP_Query( array(
+						'post_type'      => 'product',
+						'posts_per_page' => -1,
+						'orderby'        => 'rand',
+						'order'          => 'ASC',
+						'tax_query'      => array(
+								array(
+										'taxonomy' => 'product_cat',
+										'field'    => 'slug',
+										'terms'    => 'favorites',
+								),
+						),
+				) );
 
-								<h3 class="favorites__card-heading h4">
-									<a href="#!" target="_self">
-										Для мальчиков
-									</a>
-								</h3>
+				if ( $popular_query->have_posts() ) : ?>
 
-								<div class="favorites__card-summary">
-									<p>
-										Смелым и&nbsp;решительным!
-									</p>
-								</div>
+					<div class="container fade-in" data-delay="400">
+						<div class="favorites__slider">
+							<ul class="swiper-wrapper">
 
-								<span class="favorites__card-price">
-									От <span>70</span> Br
-								</span>
+								<?php while ( $popular_query->have_posts() ) : $popular_query->the_post(); 
 
-								<div>
-									<button class="favorites__card-button button" type="button" title="Заказать"
-										data-open-modal="callBackModal">
-										Пробовать
-									</button>
-								</div>
-							</article>
-						</li>
+									$product = wc_get_product( get_the_ID() );
+									if ( ! $product ) continue;
 
-						<li class="swiper-slide">
-							<article class="favorites__card coffee-bg">
-								<figure class="favorites__card-image-wrapper image-slot">
-									<a href="<?php echo get_template_directory_uri(); ?>/assets/images/products/favorite-cake-2.webp" target="_blank">
-										<img class="favorites__card-image" src="<?php echo get_template_directory_uri(); ?>/assets/images/products/favorite-cake-2.webp" width="280"
-											height="280" alt="Торт для девочек" loading="lazy">
-									</a>
-								</figure>
+									$thumb_id = get_post_thumbnail_id();
+									$img_url  = $thumb_id ? wp_get_attachment_image_url( $thumb_id, 'woocommerce_thumbnail' ) : '';
+									$img_alt  = $thumb_id ? ( get_post_meta( $thumb_id, '_wp_attachment_image_alt', true ) ?: get_the_title() ) : get_the_title();
+								?>
 
-								<h3 class="favorites__card-heading h4">
-									<a href="#!" target="_self">
-										Для девочек
-									</a>
-								</h3>
+								<li class="swiper-slide">
+									<article class="favorites__card coffee-bg">
+											<figure class="favorites__card-image-wrapper image-slot preloader-block">
+												<a href="<?php the_permalink(); ?>">
+													<?php if ( $img_url ) : ?>
+														<img class="favorites__card-image" src="<?php echo esc_url( $img_url ); ?>" width="280" height="280" alt="<?php echo esc_attr( $img_alt ); ?>" loading="lazy">
+													<?php endif; ?>
+												</a>
+											</figure>
 
-								<div class="favorites__card-summary">
-									<p>
-										С любовью к&nbsp;прекрасному...
-									</p>
-								</div>
+											<h3 class="favorites__card-heading h4">
+													<a href="<?php the_permalink(); ?>">
+															<?php the_title(); ?>
+													</a>
+											</h3>
 
-								<span class="favorites__card-price">
-									От <span>65</span> Br
-								</span>
+											<?php if ( $product->get_short_description() ) : ?>
+												<div class="favorites__card-summary">
+													<p>
+														<?php echo wp_kses_post( $product->get_short_description() ); ?>
+													</p>
+												</div>
+											<?php endif; ?>
 
-								<div>
-									<button class="favorites__card-button button" type="button" title="Заказать"
-										data-open-modal="callBackModal">
-										Пробовать
-									</button>
-								</div>
-							</article>
-						</li>
+											<?php if ( $product->get_price() !== '' ) : ?>
+												<span class="favorites__card-price">
+													От <span><?php echo esc_html( $product->get_price() ); ?></span> Br
+												</span>
+											<?php endif; ?>
 
-						<li class="swiper-slide">
-							<article class="favorites__card coffee-bg">
-								<figure class="favorites__card-image-wrapper image-slot">
-									<a href="<?php echo get_template_directory_uri(); ?>/assets/images/products/favorite-cake-3.webp" target="_blank">
-										<img class="favorites__card-image" src="<?php echo get_template_directory_uri(); ?>/assets/images/products/favorite-cake-3.webp" width="280"
-											height="280" alt="Торт любимой жене" loading="lazy">
-									</a>
-								</figure>
+											<div>
+												<button class="favorites__card-button button" type="button" title="Заказать" data-open-modal="callBackModal" data-product-name="<?php echo esc_attr( get_the_title() ); ?>">
+														Пробовать
+												</button>
+											</div>
+										</article>
+									</li>
 
-								<h3 class="favorites__card-heading h4">
-									<a href="#!" target="_self">
-										Любимой
-									</a>
-								</h3>
+									<?php endwhile; wp_reset_postdata(); ?>
+							</ul>
+						</div>
+					</div>
 
-								<div class="favorites__card-summary">
-									<p>
-										Вместо тысячи слов...
-									</p>
-								</div>
+			<?php endif; ?>
 
-								<span class="favorites__card-price">
-									От <span>90</span> Br
-								</span>
-
-								<div>
-									<button class="favorites__card-button button" type="button" title="Заказать"
-										data-open-modal="callBackModal">
-										Пробовать
-									</button>
-								</div>
-							</article>
-						</li>
-
-						<li class="swiper-slide">
-							<article class="favorites__card coffee-bg">
-								<figure class="favorites__card-image-wrapper image-slot">
-									<a href="<?php echo get_template_directory_uri(); ?>/assets/images/products/favorite-cake-4.webp" target="_blank">
-										<img class="favorites__card-image" src="<?php echo get_template_directory_uri(); ?>/assets/images/products/favorite-cake-4.webp" width="280"
-											height="280" alt="Торт победный" loading="lazy">
-									</a>
-								</figure>
-
-								<h3 class="favorites__card-heading h4">
-									<a href="#!" target="_self">
-										Победный
-									</a>
-								</h3>
-
-								<div class="favorites__card-summary">
-									<p>
-										Когда хочется большего...
-									</p>
-								</div>
-
-								<span class="favorites__card-price">
-									От <span>55</span> Br
-								</span>
-
-								<div>
-									<button class="favorites__card-button button" type="button" title="Заказать"
-										data-open-modal="callBackModal">
-										Пробовать
-									</button>
-								</div>
-							</article>
-						</li>
-					</ul>
-				</div>
-			</div>
 		</section>
 
-		<section class="how-works container fade-in" aria-labelledby="how-works-title">
+		<section class="how-works container fade-in" aria-labelledby="how-works-title" style="--howWorksListItemIcon: url('<?php echo esc_url( get_field('how_works_step_icon', get_settings_page_id()) ?: get_template_directory_uri() . '/assets/images/how-works/choco-drop.webp' ); ?>');">
+
+			<?php
+				$how_works_steps = new WP_Query( array(
+						'post_type'      => 'how_works_step',
+						'posts_per_page' => -1,
+						'orderby'        => 'menu_order',
+						'order'          => 'ASC',
+				) );
+			?>
+
 			<div class="parallax-bg parallax-bg--main"
-				style="background: url('<?php echo get_template_directory_uri(); ?>/assets/images/how-works/how-works-bg-main.webp') no-repeat top center / cover;">
+				style="background: url(<?php echo esc_url( get_field('how_works_bg_image_main' , get_settings_page_id())); ?>) no-repeat top center / cover;">
 			</div>
 
 			<div class="parallax-bg parallax-bg--secondary"
-				style="background: url('<?php echo get_template_directory_uri(); ?>/assets/images/how-works/how-works-bg-second.webp') no-repeat center  / contain;">
+				style="background: url(<?php echo esc_url( get_field('how_works_bg_image_paralax' , get_settings_page_id())); ?>) no-repeat center  / contain;">
 			</div>
 
 			<h2 class="how-works__title fade-in" data-delay="900" id="how-works-title">
-				От первой мысли до&nbsp;сладкого финала
+				<?php the_field('how_works_main_title' , get_settings_page_id()); ?>
 			</h2>
 
-			<hr>
-
 			<ul class="how-works__list">
-				<li>
-					<article class="how-works__step">
-						<h3 class="how-works__step-name fade-in" data-delay="200">
-							Что делать, если хочется прекрасного?
-						</h3>
+		    <?php if ( $how_works_steps->have_posts() ) : ?>
+        
+					<?php while ( $how_works_steps->have_posts() ) : $how_works_steps->the_post();
+						$step_name = theme_first_value( pods_field( 'how_works_step_name' ) );
+						$step_text = theme_first_value( pods_field( 'how_works_step_text' ) );
+					?>
+            <li>
+              <article class="how-works__step">
+        	      <h3 class="how-works__step-name fade-in" data-delay="200">
+                  <?php echo esc_html( $step_name ); ?>
+                </h3>
 
-						<div class="how-works__step-text fade-in" data-delay="700">
-							<p>
-								Выберите торт или другое угощение на&nbsp;странице музея вкусов и&nbsp;запомните его название.
-							</p>
+									<div class="how-works__step-text fade-in" data-delay="700">
 
-							<p>
-								А&nbsp;если душа просит чего-то необычного&nbsp;&mdash; позвольте себе помечтать.
-							</p>
+									<?php echo wpautop( wp_kses_post( $step_text ) ); ?>
 
-							<p>
-								Вдохновляйтесь моей коллекцией, но&nbsp;не&nbsp;бойтесь внести своё&nbsp;&mdash; я&nbsp;поддержу любую
-								вашу идею...
-							</p>
-						</div>
-					</article>
-				</li>
+                	</div>
+                </article>
+            </li>
+        	<?php endwhile; ?>
+        
+        	<?php wp_reset_postdata(); ?>
 
-				<li>
-					<article class="how-works__step">
-						<h3 class="how-works__step-name fade-in" data-delay="200">
-							Закажите&nbsp;торт
-						</h3>
-
-						<div class="how-works__step-text fade-in" data-delay="700">
-							<p>
-								Самый лёгкий способ&nbsp;&mdash; нажать кнопку &laquo;Пробовать&raquo; и&nbsp;заполнить форму: ваш номер
-								телефона и&nbsp;название торта. Я&nbsp;увижу заявку и&nbsp;сразу отвечу.
-							</p>
-
-							<p>
-								А&nbsp;если привыкли решать всё напрямую, загляните в&nbsp;раздел <a
-									href="./index.html#contacts-title">контактов</a>. Там мой телефон, ссылки
-								на&nbsp;мессенджеры и&nbsp;соцсети. Пишите, звоните&nbsp;&mdash; я&nbsp;открыта для ваших идей.
-							</p>
-						</div>
-					</article>
-				</li>
-
-				<li>
-					<article class="how-works__step">
-						<h3 class="how-works__step-name fade-in" data-delay="200">
-							Творческий сценарий
-						</h3>
-
-						<div class="how-works__step-text fade-in" data-delay="700">
-							<p>
-								На&nbsp;этом этапе я&nbsp;уже продумываю вашу идею до&nbsp;мелочей: подбираю ингредиенты, намечаю декор,
-								рассчитываю время и&nbsp;стоимость.
-							</p>
-
-							<p>
-								Повторно связываюсь с&nbsp;вами (по&nbsp;необходимости). Если появились дополнительные пожелания,
-								вы&nbsp;можете рассказать о&nbsp;них во&nbsp;время звонка.
-							</p>
-						</div>
-					</article>
-				</li>
-
-				<li>
-					<article class="how-works__step">
-						<h3 class="how-works__step-name fade-in" data-delay="200">
-							Кухонная&nbsp;магия
-						</h3>
-
-						<div class="how-works__step-text fade-in" data-delay="700">
-							<p>
-								Пеку бисквиты, готовлю начинки и&nbsp;кремы, собираю торт, выравниваю, украшаю и&nbsp;упаковываю. Каждый
-								этап&nbsp;&mdash; с&nbsp;душой и&nbsp;вниманием к&nbsp;деталям.
-							</p>
-						</div>
-					</article>
-				</li>
-
-				<li>
-					<article class="how-works__step">
-						<h3 class="how-works__step-name fade-in" data-delay="200">
-							На&nbsp;этом&nbsp;Всё.
-						</h3>
-
-						<div class="how-works__step-text fade-in" data-delay="700">
-							<p>
-								Торт готов, упакован и&nbsp;ждёт встречи. Осталось только
-								передать его в&nbsp;руки. Доставка&nbsp;&mdash; по&nbsp;договорённости.
-							</p>
-
-							<span>Приятного Аппетита!</span>
-						</div>
-					</article>
-				</li>
+					<?php else : ?>
+							<li>Шаги заказа пока не добавлены.</li>
+				<?php endif; ?>
 			</ul>
 		</section>
 
 		<section class="current-topic container fade-in" aria-labelledby="current-topic-title">
-			<h2 class="visually-hidden">Тема для на сайте tortInka</h2>
+			<h2 class="visually-hidden">Тема дня на сайте tortInka</h2>
 
-			<figure class="current-topic__image-wrapper image-slot preloader-block fade-in" data-delay="600">
-				<img class="current-topic__image" src="<?php echo get_template_directory_uri(); ?>/assets/images/current-topic/current-topic-1.webp" width="450"
-					height="450" alt="С Днём Рождения, Инна" loading="lazy">
-			</figure>
+			<?php
+				$latest_topic = new WP_Query( [
+					'post_type'           => 'post',
+					'posts_per_page'      => 1,
+					'ignore_sticky_posts' => true,
+					'no_found_rows'       => true,
+				] );
 
-			<article class="current-topic__body">
-				<h3 class="current-topic__title fade-in" data-delay="400" id="current-topic-title">
-					Сегодня на&nbsp;столе
-				</h3>
+				if ( $latest_topic->have_posts() ) : $latest_topic->the_post();
 
-				<div class="current-topic__text  fade-in" data-delay="400">
-					<p>
-						<em>
-							&laquo;В&nbsp;48&nbsp;лет я&nbsp;не&nbsp;боюсь начинать заново. Я&nbsp;не&nbsp;боюсь пробовать, ошибаться,
-							удивлять и&nbsp;удивляться.
-							Потому что жизнь&nbsp;&mdash; это не&nbsp;возраст. Это смелость быть собой, даже если ты&nbsp;совсем
-							не&nbsp;похожа на&nbsp;ту,
-							кем была вчера. Каждый день&nbsp;&mdash; новый слой, новая начинка, новый декор. И&nbsp;я&nbsp;хочу, чтобы
-							мой торт
-							был самым красивым. Пока я&nbsp;его пеку&nbsp;&mdash; я&nbsp;живу. А&nbsp;значит, всё только
-							начинается.&raquo;
-						</em>
+					$posts_page_id = (int) get_option( 'page_for_posts' );
+					$topics_url    = $posts_page_id ? get_permalink( $posts_page_id ) : get_permalink();
+			?>
+
+			<article class="current-topic__post">
+				<header class="current-topic__header fade-in" data-delay="400">
+					<h3 class="current-topic__title" id="current-topic-title">
+						<?php the_field('current-topic__title' , get_settings_page_id()); ?>
+					</h3>
+				</header>
+				
+				<?php if ( has_post_thumbnail() ) : ?>
+					<figure class="current-topic__image-wrapper image-slot preloader-block fade-in" data-delay="600">
+						<?php the_post_thumbnail( 'large', [
+							'class'   => 'current-topic__image',
+							'loading' => 'lazy',
+							'width'   => 450,
+							'height'  => 450,
+						] ); ?>
+					</figure>
+				<?php endif; ?>
+
+				<div class="current-topic__text fade-in" data-delay="400">
+					<em><?php the_content(); ?></em>
+
+					<p class="current-topic__text-author fade-in" data-delay="700">
+						<?php if ( has_excerpt() ) { echo esc_html( get_the_excerpt() ); } ?>
 					</p>
-
-					<p class="current-topic__text-author fade-in" data-delay="700">Инна Чаплина...</p>
 				</div>
 
-				<div class="contacts-link fade-in" data-delay="400">
-					<a class="current-topic__link contacts-link" href="#!">Читать больше обо мне&nbsp;&rarr;</a>
+				<div class="current-topic__action contacts-link fade-in" data-delay="400">
+					<a class="current-topic__link contacts-link" href="<?php echo esc_url( home_url( home_url( '/about-me/' ) . '#blog-title' ) ); ?>">
+						<span>Читать все записи</span>
+
+						<svg width="40" height="40" aria-hidden="true" focusable="false">
+							<use xlink:href="<?php echo get_template_directory_uri(); ?>/assets/images/icons/sprite-icons.svg#right-arrow"></use>
+						</svg>
+					</a>
 				</div>
 			</article>
+
+			<?php
+				wp_reset_postdata();
+			endif;
+			?>
 		</section>
 
-		<section class="contacts container coffee-bg fade-in" aria-labelledby="contacts-title">
-			<h2 class="visually-hidden">Контакты для заказа кондитерских изделий на сайта tortInka</h2>
+		<section class="contacts container fade-in <?php echo esc_attr( get_field( 'contacts_mail_bg_color', get_settings_page_id() ) ?: 'coffee-bg' ); ?>" aria-labelledby="contacts-title">
+			<h2 class="visually-hidden">Контакты кондитера для заказа изделий на сайта tortInka</h2>
 
 			<div class="parallax-bg parallax-bg--secondary"
-				style="background: url('<?php echo get_template_directory_uri(); ?>/assets/images/contacts/chocko-paralax-bg.webp') no-repeat center  / cover;">
+				style="background: url(<?php echo esc_url( get_field('contacts_bg_image_paralax' , get_settings_page_id())); ?>) no-repeat center  / cover;">
 			</div>
 
 			<div class="contacts__wrapper">
 				<div class="contacts__heading">
 					<h3 class="contacts__title h2 fade-in" data-delay="400" id="contacts-title">
-						Контакты
+						<?php the_field('contacts_title' , get_settings_page_id()); ?>
 					</h3>
 
 					<div class="contacts__text fade-in" data-delay="800">
 						<p>
-							Готовы попробовать что-то особенное? Заполните форму&nbsp;&mdash; и&nbsp;давайте обсудим ваш сладкий
-							заказ! Буду рада помочь.
+							<?php the_field('contacts_subtitle' , get_settings_page_id()); ?>
 						</p>
 					</div>
 				</div>
 
 				<div class="contacts__body">
 					<figure class="contacts__image-wrapper image-slot preloader-block fade-in" data-delay="400">
-						<img class="contacts__image" src="<?php echo get_template_directory_uri(); ?>/assets/images/contacts/contact-photo.webp" width="300" height="300"
-							alt="Фото Инны Чаплиной" loading="lazy">
+						<?php $contacts_photo_id = get_field('contacts_photo', get_settings_page_id()); ?>
+
+						<img class="contacts__image" src="<?php echo esc_url( wp_get_attachment_image_url( $contacts_photo_id, 'full' ) ); ?>"  width="300" height="300" loading="lazy" alt="<?php echo esc_attr( get_post_meta( $contacts_photo_id, '_wp_attachment_image_alt', true ) ?: 'Фото Инны Чаплиной' ); ?>">
 					</figure>
 
-					<ul class="contacts__soc1als fade-in" data-delay="800">
-						<li>
-							<a href="#!" aria-label="social-icon" target="_blank">
-								<img src="<?php echo get_template_directory_uri(); ?>/assets/images/icons/telegram-icon-purple.svg" width="36" height="36" alt=""
-									aria-hidden="true">
-							</a>
-						</li>
+					<?php
+						$contacts_social_list = get_field( 'contacts_social_list', get_settings_page_id() );
 
-						<li>
-							<a href="#!" aria-label="social-icon" target="_blank">
-								<img src="<?php echo get_template_directory_uri(); ?>/assets/images/icons/inst-icon-purple.svg" width="36" height="36" alt="" aria-hidden="true">
-							</a>
-						</li>
+						if ( $contacts_social_list ) :
 
-						<li>
-							<a href="#!" aria-label="social-icon" target="_blank">
-								<img src="<?php echo get_template_directory_uri(); ?>/assets/images/icons/viber-icon.svg" width="36" height="36" alt="" aria-hidden="true">
-							</a>
-						</li>
-					</ul>
+							$contacts_social_items = [];
+
+							for ( $i = 1; $i <= 3; $i++ ) {
+
+							$contacts_item = $contacts_social_list[ "contacts_social_item_{$i}" ] ?? '';
+
+							if ( ! is_array( $contacts_item ) ) {
+									continue;
+							}
+
+							$contacts_link  = $contacts_item[ "contacts_social_link_{$i}" ]  ?? '';
+							$contacts_icon  = $contacts_item[ "contacts_social_icon_{$i}" ]  ?? '';
+							$contacts_label = $contacts_item[ "contacts_social_label_{$i}" ] ?? '';
+
+							if ( $contacts_link && $contacts_icon ) {
+									$contacts_social_items[] = [
+											'link'  => $contacts_link,
+											'icon'  => $contacts_icon,
+											'label' => $contacts_label,
+									];
+							}
+						}
+
+						if ( $contacts_social_items ) : ?>
+
+							<ul class="contacts__soc1als fade-in" data-delay="800">
+									<?php foreach ( $contacts_social_items as $contacts_item ) : ?>
+
+											<?php
+											$contacts_icon_url = is_array( $contacts_item['icon'] )
+													? ( $contacts_item['icon']['url'] ?? '' )
+													: $contacts_item['icon'];
+											?>
+
+											<li>
+													<a href="<?php echo esc_attr( $contacts_item['link'] ); ?>"
+														aria-label="<?php echo esc_attr( $contacts_item['label'] ?: 'Социальная сеть' ); ?>"
+														target="_blank"
+														rel="noopener noreferrer">
+															<img src="<?php echo esc_url( $contacts_icon_url ); ?>"
+																	width="36"
+																	height="36"
+																	alt=""
+																	aria-hidden="true">
+													</a>
+											</li>
+
+									<?php endforeach; ?>
+							</ul>
+
+						<?php endif; ?>
+					<?php endif; ?>
 				</div>
 
 				<div class="contacts__action callback-order brand-bg fade-in" data-delay="400">
-						<?php echo do_shortcode('[contact-form-7 [contact-form-7 id="23e9cf2" title="Форма обратной связи в блоке контактов" html_class="callback-order__form custom-form"]'); ?>
+						<?php echo do_shortcode('[contact-form-7 id="23e9cf2" title="Форма обратной связи в блоке контактов" html_class="callback-order__form callback-order__form--contacts-block custom-form"]'); ?>
 				</div>
 
 				<ul class="contacts__list fade-in" data-delay="400">
 					<li class="contacts-link contacts-link--phone">
-						<a href="tel:+375297869845">
+						<?php $contacts_phone_number = get_field('contacts_phone_number', get_settings_page_id()); ?>
+
+						<a href="<?php echo esc_attr($contacts_phone_number['contacts_phone_number_link'] ?? '#!'); ?>">
 							<svg width="44" height="44">
 								<use xlink:href="<?php echo get_template_directory_uri(); ?>/assets/images/icons/sprite-icons.svg#phone-icon">
 								</use>
 							</svg>
 
-							<span>+375 (29) 786-98-45</span>
+							<span>
+								<?php echo esc_html($contacts_phone_number['contacts_phone_number_text'] ?? ''); ?>
+							</span>
 						</a>
 					</li>
 
-					<li class="contacts-link">
-						<a href="https://yandex.by/maps/-/CTBPFJJA" target="_blank" rel="noopener noreferrer">
+					<li class="contacts-link contacts-link--animate">
+						<?php $contacts_location = get_field('contacts_location', get_settings_page_id()); ?>
+
+						<a href="<?php echo esc_url($footer_location['contacts_location_url'] ?? '#!'); ?>" target="_blank" rel="noopener noreferrer">
 							<svg width="44" height="44">
 								<use xlink:href="<?php echo get_template_directory_uri(); ?>/assets/images/icons/sprite-icons.svg#location-point">
 								</use>
 							</svg>
 
 							<span>
-								Место получения заказа
+								<?php echo esc_html($contacts_location['contacts_location_text'] ?? ''); ?>
 							</span>
 						</a>
 					</li>
@@ -414,7 +362,7 @@
 			</div>
 		</section>
 
-		<section class="faq container fade-in" aria-labelledby="faq-title">
+		<section class="faq container fade-in" aria-labelledby="faq-title" style="--faqButtonIcon: url('<?php echo get_template_directory_uri(); ?>/assets/images/icons/round-hearts-icon.webp');">
 			<h2 class="faq__title h2 fade-in" data-delay="400" id="faq-title">
 				Частые Вопросы
 			</h2>
@@ -423,7 +371,7 @@
 				<div class="accordion coffee-bg fade-in" data-delay="100">
 					<figure class="accordion__image-wrapper image-slot">
 						<img class="accordion__image" src="<?php echo get_template_directory_uri(); ?>/assets/images/accordion/accordion-bg-main.webp" width="1000"
-							height="165" alt="Изделя от Инны Чаплиной" loading="lazy">
+							height="165" alt="Изделия от Инны Чаплиной" loading="lazy">
 					</figure>
 
 					<div class="parallax-bg parallax-bg--secondary"
@@ -657,12 +605,27 @@
 
 		<div class="welcome-block">
 			<div class="welcome-block__wrapper">
-				<img class="welcome-block__image" src="<?php echo get_template_directory_uri(); ?>/assets/images/welcome-image.webp" width="360" height="458" alt=""
+				<img class="welcome-block__image" src="<?php echo esc_url( get_field('welcome_image' , get_settings_page_id())); ?>" width="360" height="460" alt=""
 					aria-hidden="true">
 
 				<div class="welcome-block__text">
-					<span>С</span><span>д</span><span>е</span><span>л</span><span>а</span><span>н</span><span>о</span><span>
-					</span><span>с</span><span>&nbsp;</span><span>л</span><span>ю</span><span>б</span><span>о</span><span>в</span><span>ь</span><span>ю</span>
+					<?php 	
+						$welcome_text = get_field('welcome_text', get_settings_page_id());
+										
+							if ( $welcome_text ) {
+								$welcome_text = str_replace(['с '], ['с#'], $welcome_text);
+								
+								$chars = mb_str_split( $welcome_text );
+								
+								foreach ( $chars as $char ) {
+									if ( $char === '#' ) {
+										echo '<span>&nbsp;</span>';
+									} else {
+										echo '<span>' . esc_html( $char ) . '</span>';
+									}
+								}
+							}
+					?>
 				</div>
 			</div>
 		</div>
